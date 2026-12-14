@@ -1,0 +1,10 @@
+{
+  "gpu": "L4",
+  "steps": 10,
+  "timeout_seconds": 900,
+  "volume": "sopranosgpt-training",
+  "wandb_project": "sopranosgpt",
+  "tokenizer_train_stories": 2000,
+  "validation_stories": 16,
+  "shuffle_buffer": 256
+}

@@ -1,0 +1,17 @@
+[project]
+name = "sopranosgpt"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "requests>=2.34.2",
+    "tqdm>=4.70.1",
+    "numpy>=2.0.0",
+    "torch>=2.15.0",
+    "einops>=0.8.2",
+]
+
+[project.optional-dependencies]
+study = ["matplotlib>=3.9"]
+pretrain = ["datasets>=3.0"]
+cloud = ["modal>=1.0", "wandb>=0.19"]

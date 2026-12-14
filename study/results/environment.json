@@ -1,0 +1,9 @@
+{
+  "torch": "2.15.0",
+  "numpy": "2.5.5",
+  "device": "cpu",
+  "threads": 4,
+  "python": "3.12.13 (main, Mar 10 2026, 18:18:07) [Clang 21.1.4 ]",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "deterministic_algorithms": true
+}

@@ -1,0 +1,70 @@
+{
+  "data_dir": "../data",
+  "output_dir": "results",
+  "seed": 42,
+  "device": "cpu",
+  "threads": 4,
+  "context_len": 256,
+  "batch_size": 4,
+  "dropout": 0.1,
+  "reference_steps": 500,
+  "eval_points": 5,
+  "train_eval_bytes": 32768,
+  "optimizer": {
+    "alpha": 0.0003,
+    "b1": 0.9,
+    "b2": 0.95,
+    "eps": 1e-08,
+    "weight_decay": 0.1
+  },
+  "prompts": [
+    "Tony: What happened to the",
+    "Carmela: I thought you said",
+    "Christopher: I don't know"
+  ],
+  "generation_tokens": 60,
+  "runs": {
+    "A1": {
+      "vocab_size": 2048,
+      "num_layers": 6,
+      "d": 64,
+      "num_heads": 4,
+      "mlp_dim": 256
+    },
+    "A2": {
+      "vocab_size": 1024,
+      "num_layers": 6,
+      "d": 64,
+      "num_heads": 4,
+      "mlp_dim": 256
+    },
+    "A3": {
+      "vocab_size": 512,
+      "num_layers": 6,
+      "d": 64,
+      "num_heads": 4,
+      "mlp_dim": 256
+    },
+    "B1": {
+      "vocab_size": 1024,
+      "num_layers": 6,
+      "d": 72,
+      "num_heads": 4,
+      "mlp_dim": 288
+    },
+    "B2": {
+      "vocab_size": 512,
+      "num_layers": 6,
+      "d": 72,
+      "num_heads": 4,
+      "mlp_dim": 288
+    },
+    "B3": {
+      "vocab_size": 512,
+      "num_layers": 5,
+      "d": 80,
+      "num_heads": 5,
+      "mlp_dim": 320
+    }
+  }
+}

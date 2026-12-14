@@ -1,0 +1,17 @@
+{
+  "train": {
+    "tokens": 963266,
+    "bytes": 1883806,
+    "bytes_per_token": 1.9556446505949552
+  },
+  "val": {
+    "tokens": 120606,
+    "bytes": 236523,
+    "bytes_per_token": 1.9611213372469032
+  },
+  "test": {
+    "tokens": 125108,
+    "bytes": 233272,
+    "bytes_per_token": 1.864565015826326
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "study/metrics.py": "6cffe2446f9e07f244677ca6f0947687e2c9a8957ebcd780d06e4fbcd0d5d0ad",
+  "study/run.py": "5111efeffb4e13ff2e4539a18eaae0e8332c7efcfaeb8b4c0b398982df7596ac",
+  "study/test_study.py": "fa9fb9c1b0765360c79a2a8a49f6c0759d882796e73785b5a043f37ddc73fd1d",
+  "study/report.py": "344357236898ef0f74f9126c558eb9a6d62bbe74b1a8edda8aebb50c38531ae5",
+  "study/data.py": "a64e948b1f47b09e8e241b113b908e7003b945fc699a6e600675116b09512612",
+  "model/attention.py": "7ccfe0f73e6c78f9d4ded84e5a08489c29b7ea31e01fb57b4d1ac976c2e10e49",
+  "model/model.py": "e9187fa4ad90cdc23b1c65126ea53ad7f4991784a9ef1e19527c172a2af2d13c",
+  "model/embeddings.py": "fe968d42e25f483ccb3e6ea19d841f1d353481594ec3016aa46e65127ecbfd52",
+  "model/utils.py": "43a8ad67d96c0c5cc1d5c9acae1274ff1829d985661ba5ad34eb2c00b0ff6395",
+  "model/layer.py": "6c6ecd505882192effe90038a9c91ed4034687c015694f2d8513ed2f4c051146",
+  "model/dataloader.py": "e579705eb9928f3ae524e98c3d92a61e079469b0ed77aa96172edd750b125b8c",
+  "tokenizer/tokenizer.py": "c5342faa1fe6a7a01f0b29c3291cd9c82382b713c9f92db26c3fef61c5723d10",
+  "optim/adamw.py": "425d6c2c8e45782c1a649aa49508efc551ae6f48cedb623b1debd8ac2019b8ed"
+}

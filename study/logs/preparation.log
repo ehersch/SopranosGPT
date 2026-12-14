@@ -1,0 +1,4 @@
+Independent BPE preparation completed successfully from the training split.
+Vocabulary 512: {"train": {"tokens": 1182654, "bytes": 1883806, "bytes_per_token": 1.5928631704623668}, "val": {"tokens": 147477, "bytes": 236523, "bytes_per_token": 1.6037958461319393}, "test": {"tokens": 155996, "bytes": 233272, "bytes_per_token": 1.4953716761968256}}
+Vocabulary 1024: {"train": {"tokens": 1042072, "bytes": 1883806, "bytes_per_token": 1.8077503281922938}, "val": {"tokens": 129973, "bytes": 236523, "bytes_per_token": 1.819785647788387}, "test": {"tokens": 137180, "bytes": 233272, "bytes_per_token": 1.7004811196967489}}
+Vocabulary 2048: {"train": {"tokens": 963266, "bytes": 1883806, "bytes_per_token": 1.9556446505949552}, "val": {"tokens": 120606, "bytes": 236523, "bytes_per_token": 1.9611213372469032}, "test": {"tokens": 125108, "bytes": 233272, "bytes_per_token": 1.864565015826326}}

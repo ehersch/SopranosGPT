@@ -1,0 +1,43 @@
+{
+  "run": "B1",
+  "vocab_size": 1024,
+  "num_layers": 6,
+  "d": 72,
+  "num_heads": 4,
+  "mlp_dim": 288,
+  "parameters": {
+    "total": 471256,
+    "token_embeddings": 73728,
+    "positional_embeddings": 18432,
+    "backbone": 378072,
+    "output_bias": 1024
+  },
+  "steps": 465,
+  "budget_flops": 1912602624000,
+  "actual_flops": 1908906393600,
+  "budget_fraction": 0.9980674342105263,
+  "final_val_bpb": 3.810946428893222,
+  "best_val_bpb": 3.810946428893222,
+  "final_test_bpb": 4.565534170114961,
+  "training_seconds": 51.572261212189915,
+  "tokens_per_second": 9232.870322301325,
+  "training_token_presentations": 476160,
+  "equivalent_epochs": 0.45693579714261584,
+  "tokenizer_stats": {
+    "train": {
+      "tokens": 1042072,
+      "bytes": 1883806,
+      "bytes_per_token": 1.8077503281922938
+    },
+    "val": {
+      "tokens": 129973,
+      "bytes": 236523,
+      "bytes_per_token": 1.819785647788387
+    },
+    "test": {
+      "tokens": 137180,
+      "bytes": 233272,
+      "bytes_per_token": 1.7004811196967489
+    }
+  }
+}

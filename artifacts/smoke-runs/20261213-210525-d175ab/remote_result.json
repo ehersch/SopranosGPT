@@ -1,0 +1,9 @@
+{
+  "gpu": "NVIDIA L4",
+  "steps": 10,
+  "tokens_seen": 327680,
+  "precision": "bf16",
+  "volume": "sopranosgpt-training",
+  "checkpoint": "/artifacts/smoke/20261213-210525-d175ab/last.pt",
+  "validation_bpb": 21.158837098667526
+}

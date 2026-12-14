@@ -1,0 +1,60 @@
+{
+  "model": {
+    "context_len": 512,
+    "num_layers": 12,
+    "d": 256,
+    "num_heads": 8,
+    "dropout": 0.1,
+    "mlp_dim": 1024
+  },
+  "training": {
+    "epochs": 1,
+    "batch_size": 16,
+    "log_interval": 100,
+    "gradient_accumulation_steps": 4,
+    "precision": "auto"
+  },
+  "optimizer": {
+    "b1": 0.9,
+    "b2": 0.95,
+    "eps": 1e-08,
+    "weight_decay": 0.1,
+    "peak_lr": 0.0003,
+    "cosine": 0.0,
+    "warmup": 0.02,
+    "grad_clip": 1.0
+  },
+  "inference": {
+    "max_new_tokens": 100,
+    "temperature": 0.8,
+    "top_k": 50
+  },
+  "device": "auto",
+  "paths": {
+    "data_dir": "../data/tinystories",
+    "checkpoint": "../checkpoints/tinystories/last.pt"
+  },
+  "tokenizer": {
+    "vocab_size": 4096,
+    "output_dir": "../data/tinystories/vocab_{vocab_size}"
+  },
+  "pretraining": {
+    "dataset": "roneneldan/TinyStories",
+    "revision": "main",
+    "seed": 42,
+    "shuffle_buffer": 10000,
+    "tokenizer_train_stories": 10000,
+    "validation_stories": 1000,
+    "max_steps": null,
+    "save_interval": 1000,
+    "eval_interval": 1000,
+    "threads": 4,
+    "separator": "\n\n"
+  },
+  "wandb": {
+    "enabled": false,
+    "project": "sopranosgpt",
+    "entity": null,
+    "mode": "online"
+  }
+}

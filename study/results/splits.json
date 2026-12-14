@@ -1,0 +1,14 @@
+{
+  "train": {
+    "sha256": "8c4ded24138fd365969a67afe2520cbffe0695193ffb62ac2f678c23f50781c1",
+    "bytes": 1883806
+  },
+  "val": {
+    "sha256": "d8b1882b48cda22dbee71c6fbb1e49b7b75373315e0a5ed14d49af9676f20295",
+    "bytes": 236523
+  },
+  "test": {
+    "sha256": "1d7df30f06fe55f6f70e321b572d2d5536c7d8c3ff677db9448f335952d3de03",
+    "bytes": 233272
+  }
+}

@@ -1,0 +1,12 @@
+{"optimizer_step": 1, "tokens_seen": 32768, "train_loss": 151.18528747558594, "learning_rate": 0.00029265847744427303, "train_tokens_per_second": 11164.19434308706, "gpu_memory_mb": 163.08203125}
+{"optimizer_step": 2, "tokens_seen": 65536, "train_loss": 97.2144775390625, "learning_rate": 0.0002713525491562421, "train_tokens_per_second": 16908.482816630738, "gpu_memory_mb": 163.08203125}
+{"optimizer_step": 3, "tokens_seen": 98304, "train_loss": 66.10872650146484, "learning_rate": 0.00023816778784387094, "train_tokens_per_second": 14753.132774032123, "gpu_memory_mb": 163.08203125}
+{"optimizer_step": 4, "tokens_seen": 131072, "train_loss": 51.59059143066406, "learning_rate": 0.0001963525491562421, "train_tokens_per_second": 21229.522461198816, "gpu_memory_mb": 163.08203125}
+{"optimizer_step": 5, "tokens_seen": 163840, "train_loss": 41.69486999511719, "learning_rate": 0.00015, "train_tokens_per_second": 22016.82255502692, "gpu_memory_mb": 163.08203125}
+{"optimizer_step": 5, "tokens_seen": 163840, "validation_bpb": 24.97196667494283, "learning_rate": 0.00015}
+{"optimizer_step": 6, "tokens_seen": 196608, "train_loss": 39.00695037841797, "learning_rate": 0.0001036474508437579, "train_tokens_per_second": 22061.48912700579, "gpu_memory_mb": 163.08203125}
+{"optimizer_step": 7, "tokens_seen": 229376, "train_loss": 37.01997756958008, "learning_rate": 6.183221215612904e-05, "train_tokens_per_second": 22040.324139772165, "gpu_memory_mb": 163.08203125}
+{"optimizer_step": 8, "tokens_seen": 262144, "train_loss": 34.891387939453125, "learning_rate": 2.8647450843757897e-05, "train_tokens_per_second": 22076.426421590953, "gpu_memory_mb": 163.08203125}
+{"optimizer_step": 9, "tokens_seen": 294912, "train_loss": 33.87950134277344, "learning_rate": 7.34152255572697e-06, "train_tokens_per_second": 22075.805716347488, "gpu_memory_mb": 163.08203125}
+{"optimizer_step": 10, "tokens_seen": 327680, "train_loss": 33.502655029296875, "learning_rate": 0.0, "train_tokens_per_second": 22079.039510249215, "gpu_memory_mb": 163.08203125}
+{"optimizer_step": 10, "tokens_seen": 327680, "validation_bpb": 21.158837098667526, "learning_rate": 0.0}

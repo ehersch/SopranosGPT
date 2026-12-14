@@ -1,0 +1,13 @@
+{
+  "modal_profile": "flappy",
+  "gpu": "L4",
+  "volume": "sopranosgpt-training",
+  "timeout_seconds": 86400,
+  "prepare_cpus": 4,
+  "prepare_memory_mb": 16384,
+  "training_cpus": 4,
+  "training_memory_mb": 16384,
+  "wandb_secret": "sopranosgpt-wandb",
+  "wandb_project": "sopranosgpt",
+  "wandb_entity": "herschethan-stanford-university"
+}

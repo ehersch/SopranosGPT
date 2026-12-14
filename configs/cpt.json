@@ -1,0 +1,40 @@
+{
+  "model": {
+    "context_len": 512,
+    "num_layers": 12,
+    "d": 256,
+    "num_heads": 8,
+    "dropout": 0.1,
+    "mlp_dim": 1024
+  },
+  "training": {
+    "epochs": 10,
+    "batch_size": 4,
+    "log_interval": 100,
+    "early_stopping": {
+      "patience": 2,
+      "min_delta": 0.0
+    }
+  },
+  "optimizer": {
+    "alpha": 5e-05,
+    "b1": 0.9,
+    "b2": 0.95,
+    "eps": 1e-08,
+    "weight_decay": 0.1
+  },
+  "inference": {
+    "max_new_tokens": 100,
+    "temperature": 0.8,
+    "top_k": 50
+  },
+  "device": "auto",
+  "paths": {
+    "data_dir": "../data",
+    "checkpoint": "../checkpoints/sopranos_cpt/model.pt"
+  },
+  "tokenizer": {
+    "vocab_size": 4096,
+    "output_dir": "../data/tinystories/vocab_{vocab_size}"
+  }
+}

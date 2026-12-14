@@ -1,0 +1,43 @@
+A1: {'total': 448704, 'token_embeddings': 131072, 'positional_embeddings': 16384, 'backbone': 299200, 'output_bias': 2048}, 500 steps, 1.913e+12 FLOPs
+A1 step 0/500: train BPB 30.5495, val BPB 29.8789
+A1 step 100/500: train BPB 6.8555, val BPB 6.7765
+A1 step 200/500: train BPB 5.4822, val BPB 5.4293
+A1 step 300/500: train BPB 4.6430, val BPB 4.6188
+A1 step 400/500: train BPB 4.0623, val BPB 4.0507
+A1 step 500/500: train BPB 3.6637, val BPB 3.6628
+A2: {'total': 382144, 'token_embeddings': 65536, 'positional_embeddings': 16384, 'backbone': 299200, 'output_bias': 1024}, 558 steps, 1.91e+12 FLOPs
+A2 step 0/558: train BPB 32.7325, val BPB 31.9216
+A2 step 111/558: train BPB 6.5973, val BPB 6.5460
+A2 step 223/558: train BPB 5.2043, val BPB 5.1910
+A2 step 334/558: train BPB 4.4081, val BPB 4.4169
+A2 step 446/558: train BPB 3.8938, val BPB 3.9002
+A2 step 558/558: train BPB 3.5698, val BPB 3.5776
+A3: {'total': 348864, 'token_embeddings': 32768, 'positional_embeddings': 16384, 'backbone': 299200, 'output_bias': 512}, 593 steps, 1.91e+12 FLOPs
+A3 step 0/593: train BPB 36.7005, val BPB 36.0359
+A3 step 118/593: train BPB 6.7618, val BPB 6.7272
+A3 step 237/593: train BPB 5.0615, val BPB 5.0578
+A3 step 355/593: train BPB 4.2428, val BPB 4.2420
+A3 step 474/593: train BPB 3.8255, val BPB 3.8269
+A3 step 593/593: train BPB 3.6113, val BPB 3.6071
+B1: {'total': 471256, 'token_embeddings': 73728, 'positional_embeddings': 18432, 'backbone': 378072, 'output_bias': 1024}, 465 steps, 1.909e+12 FLOPs
+B1 step 0/465: train BPB 38.6390, val BPB 37.5701
+B1 step 93/465: train BPB 7.3652, val BPB 7.2420
+B1 step 186/465: train BPB 5.7017, val BPB 5.6148
+B1 step 279/465: train BPB 4.8418, val BPB 4.7663
+B1 step 372/465: train BPB 4.2689, val BPB 4.2010
+B1 step 465/465: train BPB 3.8644, val BPB 3.8109
+B2: {'total': 433880, 'token_embeddings': 36864, 'positional_embeddings': 18432, 'backbone': 378072, 'output_bias': 512}, 493 steps, 1.912e+12 FLOPs
+B2 step 0/493: train BPB 44.8229, val BPB 43.8927
+B2 step 98/493: train BPB 7.3007, val BPB 7.2593
+B2 step 197/493: train BPB 5.4028, val BPB 5.4023
+B2 step 295/493: train BPB 4.5598, val BPB 4.5744
+B2 step 394/493: train BPB 4.0580, val BPB 4.0775
+B2 step 493/493: train BPB 3.7812, val BPB 3.7888
+B3: {'total': 450432, 'token_embeddings': 40960, 'positional_embeddings': 20480, 'backbone': 388480, 'output_bias': 512}, 494 steps, 1.911e+12 FLOPs
+B3 step 0/494: train BPB 50.4830, val BPB 49.7758
+B3 step 98/494: train BPB 7.2392, val BPB 7.2371
+B3 step 197/494: train BPB 5.2195, val BPB 5.2136
+B3 step 296/494: train BPB 4.4002, val BPB 4.3892
+B3 step 395/494: train BPB 3.9150, val BPB 3.9023
+B3 step 494/494: train BPB 3.6517, val BPB 3.6458
+Report: /Users/ethanhersch/Documents/Documents/exploration/SopranosGPT/study/results/report.md
