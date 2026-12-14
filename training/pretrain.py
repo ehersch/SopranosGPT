@@ -17,6 +17,8 @@ import torch
 import torch.nn.functional as F
 
 from config import build_model, get_device, load_config
+# STANDARD REPLACEMENT: use torch.optim.AdamW in the new multi-domain trainer;
+# this existing TinyStories path intentionally retains the custom optimizer.
 from optim.adamw import AdamW
 from training.tracking import experiment, log_metrics
 from study.data import evaluate
@@ -25,6 +27,9 @@ from tokenizer.tokenizer import clean_text, encode, pre_tokenizer, train as trai
 DEFAULT_CONFIG = Path(__file__).resolve().parents[1] / 'configs' / 'tinystories.json'
 
 
+# KEEP DEFAULT: HF datasets.load_dataset is already used below. The new experiment
+# needs five dataset adapters, pinned revisions, train/validation splits and domain
+# IDs, with a 20% TOKEN budget per domain (not merely equal document sampling).
 def stories(config, split):
     """Re-open a streaming split; JSONL inputs support offline smoke tests."""
     settings = config['pretraining']
@@ -47,6 +52,9 @@ def stories(config, split):
         yield item['text']
 
 
+# STANDARD REPLACEMENT: load/train one saved HF fast tokenizer for all domains.
+# Update inference, fingerprints and cache manifests together; this function and
+# its callers currently assume the legacy pickle and encode/decode interfaces.
 def get_tokenizer(config):
     path = config['paths']['tokenizer']
     size = config['tokenizer']['vocab_size']
@@ -72,6 +80,9 @@ def get_tokenizer(config):
     return tokenizer
 
 
+# STANDARD REPLACEMENT: a packing Dataset/IterableDataset consumed by torch DataLoader.
+# The domain-aware packing/token quotas remain project logic; DataLoader alone
+# does not enforce equal token budgets or prevent train/validation leakage.
 def training_batches(texts, tokenizer, context_len, batch_size, separator, device):
     """Pack stories into shifted fixed-context examples with one-token overlap."""
     buffer, inputs, targets = [], [], []
@@ -133,6 +144,8 @@ def prepare_full_training(config, tokenizer):
     return np.memmap(path, dtype=np.uint16, mode='r')
 
 
+# STANDARD REPLACEMENT: map-style Dataset over memory-mapped blocks + DataLoader.
+# Preserve the final partial window, token-count loss weighting, and domain IDs.
 def cached_batches(ids, context_len, batch_size, device):
     """Predict all tokens after the first, including the final short window."""
     full_windows, remainder = divmod(len(ids) - 1, context_len)
@@ -179,6 +192,9 @@ def train_update(model, optimizer, microbatches, device, precision):
     total_loss = torch.zeros((), device=device)
     for x, y in microbatches:
         context = torch.autocast(device_type='cuda', dtype=torch.bfloat16) if precision == 'bf16' else nullcontext()
+        # KEEP DEFAULT: autocast and F.cross_entropy below already use PyTorch.
+        # NEW EXPERIMENT: objective = LM loss + 0.01 * balancing + 0.001 * z-loss;
+        # requires a model output carrying raw router logits/statistics first.
         with context:
             logits = model(x)
             loss = F.cross_entropy(logits.reshape(-1, logits.size(-1)), y.reshape(-1),
@@ -188,6 +204,8 @@ def train_update(model, optimizer, microbatches, device, precision):
         loss.backward()
         total_loss += loss.detach()
     # Custom AdamW clips the accumulated gradient once, then advances its LR.
+    # STANDARD REPLACEMENT: with torch.optim.AdamW, clip global accumulated gradients
+    # here before step(), then advance the external scheduler once per update.
     optimizer.step()
     return total_loss.item(), tokens
 

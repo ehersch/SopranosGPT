@@ -2,6 +2,11 @@ import torch
 import math
 
 
+# STANDARD REPLACEMENT (entire class): torch.optim.AdamW with lr=peak_lr,
+# betas=(b1, b2), eps, weight_decay; optionally fused=True on supported CUDA.
+# Move warmup/cosine into a torch LR scheduler, and clip_grad_norm_ into the
+# trainer ONCE after accumulation, before optimizer.step(). Old custom optimizer
+# checkpoints are not directly compatible with the built-in state_dict format.
 class AdamW:
     def __init__(
         self,

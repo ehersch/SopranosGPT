@@ -2,7 +2,6 @@ import torch
 import torch.nn as nn
 from .layer import Layer
 from .embeddings import Embed
-from .utils import RMSNorm
 
 
 class SopranosGPT(nn.Module):
@@ -14,7 +13,7 @@ class SopranosGPT(nn.Module):
         self.layers = nn.Sequential(
             *[Layer(d, num_heads, context_len, dropout, mlp_dim) for _ in range(num_layers)]
         )
-        self.final_norm = RMSNorm(d)
+        self.final_norm = nn.RMSNorm(d, eps=1e-6)
         self.lm_head = nn.Linear(d, vocab_size)
 
         # Share input/output token weights; count this parameter only once.

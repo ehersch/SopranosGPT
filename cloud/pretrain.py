@@ -10,6 +10,9 @@ ROOT = Path(__file__).resolve().parents[1] if modal.is_local() else Path('/app')
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 CLOUD = json.loads((ROOT / 'configs/modal_pretrain.json').read_text())
+TRAINING_CONFIG = Path(CLOUD.get('training_config', 'configs/tinystories.json'))
+if TRAINING_CONFIG.is_absolute() or '..' in TRAINING_CONFIG.parts:
+    raise ValueError('training_config must be a path within this repository')
 app = modal.App('sopranosgpt-pretraining')
 volume = modal.Volume.from_name(CLOUD['volume'], create_if_missing=True)
 image = (modal.Image.debian_slim(python_version='3.12')
@@ -17,19 +20,20 @@ image = (modal.Image.debian_slim(python_version='3.12')
                          'datasets==5.2.0', 'wandb==0.31.3')
          .env({'HF_HOME': '/artifacts/huggingface', 'PYTHONPATH': '/app'})
          .add_local_dir(ROOT / 'model', '/app/model', ignore=['__pycache__'])
+         .add_local_dir(ROOT / 'moe_model', '/app/moe_model', ignore=['__pycache__'])
          .add_local_dir(ROOT / 'optim', '/app/optim', ignore=['__pycache__'])
          .add_local_dir(ROOT / 'tokenizer', '/app/tokenizer', ignore=['__pycache__']))
 image = image.add_local_dir(ROOT / 'training', '/app/training', ignore=['__pycache__'])
 image = image.add_local_dir(ROOT / 'cloud', '/app/cloud', ignore=['__pycache__'])
 image = image.add_local_file(ROOT / 'config.py', '/app/config.py')
-image = image.add_local_file(ROOT / 'configs/tinystories.json', '/app/configs/tinystories.json')
+image = image.add_local_file(ROOT / TRAINING_CONFIG, '/app/' + TRAINING_CONFIG.as_posix())
 image = image.add_local_file(ROOT / 'configs/modal_pretrain.json', '/app/configs/modal_pretrain.json')
 image = image.add_local_file(ROOT / 'study/data.py', '/app/study/data.py')
 
 
 def write_input(run_id):
     from cloud.pretrain_config import full_config
-    config = full_config(json.loads(Path('/app/configs/tinystories.json').read_text()), CLOUD, run_id)
+    config = full_config(json.loads((Path('/app') / TRAINING_CONFIG).read_text()), CLOUD, run_id)
     output = Path(config['paths']['checkpoint']).parent
     output.mkdir(parents=True, exist_ok=True)
     if (output / 'last.pt').exists():
@@ -107,7 +111,7 @@ def full_run(run_id: str = ''):
     from cloud.pretrain_config import full_config
     if not run_id:
         run_id = 'tinystories-' + datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S') + '-' + uuid4().hex[:6]
-    full_config(json.loads(Path('/app/configs/tinystories.json').read_text()), CLOUD, run_id)
+    full_config(json.loads((Path('/app') / TRAINING_CONFIG).read_text()), CLOUD, run_id)
     print(f'Full pretraining run: {run_id}', flush=True)
     metadata = prepare.remote(run_id)
     print(f'Prepared complete training split: {metadata}', flush=True)

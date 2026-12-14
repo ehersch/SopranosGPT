@@ -6,6 +6,9 @@ from collections import Counter
 from tqdm import tqdm
 import pickle
 
+# NEW EXPERIMENT: this dialogue cleaner collapses spaces/tabs and unescapes HTML.
+# Do not reuse it blindly for code/math: preserve indentation and literal syntax
+# under an explicit, versioned preprocessing policy for the five-domain corpus.
 def clean_text(text):
     # Decode HTML entities
     text = html.unescape(text)
@@ -63,6 +66,9 @@ def merge(ids, pair, new_id):
     return result
 
 
+# STANDARD REPLACEMENT: Hugging Face tokenizers BPE training (fast native backend),
+# or train_new_from_iterator on an appropriate HF fast-tokenizer template. Fit
+# one 16384-token vocabulary on balanced TRAINING samples from all five domains.
 def train(chunks, vocab_size):
     """Fit weighted BPE, updating only chunks affected by each merge.
 
@@ -116,6 +122,9 @@ def train(chunks, vocab_size):
     return vocab, merges
 
 
+# STANDARD REPLACEMENT: saved HF fast tokenizer encode/encode_batch. Preserve
+# special-token IDs and whitespace; changing the tokenizer invalidates old token
+# caches and embedding semantics even if the vocabulary size is unchanged.
 def encode(chunks, merges):
     # use to encode new text
     tokens = []
@@ -133,6 +142,8 @@ def encode(chunks, merges):
     return tokens
 
 
+# STANDARD REPLACEMENT: the same saved HF tokenizer decode; persist tokenizer.json
+# and configuration rather than expecting this legacy vocab/merges pickle format.
 def decode(ids, vocab):
     result = bytearray()
     for id in ids:

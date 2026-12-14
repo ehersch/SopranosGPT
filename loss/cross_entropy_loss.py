@@ -2,6 +2,8 @@ import torch
 import torch.nn as nn
 
 
+# STANDARD REPLACEMENT: F.cross_entropy(logits.reshape(-1, V), targets.reshape(-1)).
+# Match reduction and ignore_index; shift next-token labels exactly once.
 class CrossEntropyLoss(nn.Module):
     def forward(self, logits, targets):
         logits = logits - logits.max(dim=-1, keepdims=True).values

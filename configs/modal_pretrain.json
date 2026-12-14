@@ -9,5 +9,6 @@
   "training_memory_mb": 16384,
   "wandb_secret": "sopranosgpt-wandb",
   "wandb_project": "sopranosgpt",
-  "wandb_entity": "herschethan-stanford-university"
+  "wandb_entity": "herschethan-stanford-university",
+  "training_config": "configs/tinystories.json"
 }

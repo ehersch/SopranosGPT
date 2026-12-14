@@ -15,9 +15,9 @@ The active large-model configuration is [configs/tinystories.json](configs/tinys
 | Tokenizer | Custom UTF-8 byte BPE, **4096 tokens** |
 | Transformer blocks | **12** |
 | Hidden dimension | **256** |
-| Attention | Causal multi-head self-attention, **8 heads × 32 dimensions** |
+| Attention | PyTorch causal SDPA, **8 heads × 32 dimensions** |
 | Feed-forward network | **256 → 1024 → 256**, GELU activation |
-| Normalization | Pre-RMSNorm in each sublayer, plus final RMSNorm |
+| Normalization | PyTorch RMSNorm (`eps=1e-6`) before each sublayer and at the output |
 | Positions | Learned absolute embeddings for **512 positions** |
 | Context length | **512 tokens** |
 | Dropout | **0.1**, including embeddings, attention and residual branches |
@@ -84,7 +84,8 @@ dimension 64 and vocabulary 2048. Its configuration is
 
 ```text
 configs/       Model, training, tokenizer and cloud settings
-model/         Embeddings, attention, RMSNorm and transformer blocks
+model/         Dense embeddings, attention, RMSNorm and transformer blocks
+moe_model/     Sparse MoE model and per-token expert routing
 optim/         Custom AdamW, scheduling and global norm clipping
 loss/          Original cross-entropy implementation
 training/      TinyStories pretraining, Sopranos CPT and W&B tracking
@@ -181,3 +182,38 @@ for a fresh run; changing local files does not alter a running remote job.
 Paths in JSON are relative to that JSON file. All root JSON configurations have
 moved into `configs/`, with their paths adjusted to preserve artifact locations.
 Older root-level commands are replaced by the module commands above.
+
+## Mixture of experts
+
+Use [configs/tinystories_moe.json](configs/tinystories_moe.json) for the separate
+4-expert, top-2 example. [MoE configuration and launch instructions](docs/moe.md)
+cover local training, Modal selection, and expert-width semantics.
+
+## Planned 84M multi-domain MoE experiment
+
+[Expertogenesis migration plan](docs/expertogenesis-migration.md) maps custom
+components to standard PyTorch/Hugging Face replacements and specifies the
+8-layer, 16-expert/top-4 model and five-domain data plan. RMSNorm, softmax and SDPA now use standard PyTorch implementations. The new
+84M architecture and multi-domain trainer are not yet implemented. Source annotations use `STANDARD REPLACEMENT`, `NEW EXPERIMENT`,
+and `KEEP DEFAULT`/`KEEP CUSTOM` markers.
+
+## Standard PyTorch primitives and older checkpoints
+
+Dense and MoE attention use `torch.nn.functional.scaled_dot_product_attention`
+with causal masking and zero attention dropout in evaluation mode. Normalization
+uses `torch.nn.RMSNorm(d, eps=1e-6)`. The existing Q/K/V/output projections,
+expert routing, model dimensions, positions and tied embeddings are retained.
+
+Use `config.load_weights` (as inference/CPT already do) for older checkpoints:
+it maps custom RMSNorm `gamma` parameters to native RMSNorm `weight` parameters.
+A direct `model.load_state_dict` on an old state dictionary needs the same key
+migration. Optimizer state formats and tokenizer mappings were not changed by
+this migration. Fused attention kernels can produce small numerical differences.
+
+### Five-domain MoE pilot
+
+The separate [MoE training guide](docs/expertogenesis-training.md) covers the
+84.4M-parameter, top-4-of-16 model, five-domain data preparation, detached Modal
+launcher, W&B metrics, and persistent checkpoints. Its configuration is
+[`configs/expertogenesis.json`](configs/expertogenesis.json); launch with
+`./scripts/run_moe_pilot.sh`.

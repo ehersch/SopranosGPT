@@ -15,3 +15,4 @@ dependencies = [
 study = ["matplotlib>=3.9"]
 pretrain = ["datasets>=3.0"]
 cloud = ["modal>=1.0", "wandb>=0.19"]
+moe = ["tokenizers>=0.22,<0.23", "datasets>=3.0", "huggingface-hub>=0.25"]

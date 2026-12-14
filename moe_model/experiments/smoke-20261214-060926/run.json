@@ -1,0 +1,14 @@
+{
+  "modal_app": "ap-C9j4yMExvPBVrfGK2Sky3j",
+  "wandb_url": "https://forge.coreweave.com/wandb/herschethan-stanford-university/expertogenesis/runs/ssuntcye",
+  "gpu": "A100-80GB",
+  "updates": 5,
+  "training_tokens_seen": 163840,
+  "total_parameters": 84386432,
+  "validation_bpb": 3.3880383963346374,
+  "training_loss_first": 9.8202,
+  "training_loss_last": 9.0512,
+  "volume": "sopranosgpt-training",
+  "remote_directory": "expertogenesis/moe-smoke-20261214-060926/smoke",
+  "status": "completed; app stopped"
+}

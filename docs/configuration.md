@@ -79,3 +79,8 @@ Use a new checkpoint path for each experiment; changing vocabulary requires a
 new model training run. Keep the matching config with the checkpoint.
 Accuracy and token perplexity across different tokenizers are not directly
 comparable because the token prediction tasks differ.
+
+## Expert settings
+
+Optional `model.num_experts` and `model.active_experts` select MoE when the
+expert count exceeds one. See [MoE configuration](moe.md).

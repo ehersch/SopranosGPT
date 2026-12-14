@@ -1,4 +1,6 @@
 from loss.cross_entropy_loss import CrossEntropyLoss
+# STANDARD REPLACEMENT: migrate this legacy CPT batcher to torch DataLoader,
+# keeping next-token shifting and the exact pretrained tokenizer unchanged.
 from model.dataloader import DataLoader
 from optim.adamw import AdamW
 import numpy as np

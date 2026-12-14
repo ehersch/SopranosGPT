@@ -106,3 +106,9 @@ image; selected source files/configurations are uploaded when **you** launch it.
 python -m compileall -q cloud/pretrain.py cloud/pretrain_config.py
 uv run python -m unittest discover -s tests
 ```
+
+## Selecting another model configuration
+
+`configs/modal_pretrain.json` has a `training_config` selector, defaulting to
+`configs/tinystories.json`. Set it to `configs/tinystories_moe.json` for the
+separate MoE example. See [MoE configuration](moe.md).

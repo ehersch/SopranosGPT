@@ -6,5 +6,6 @@
   "wandb_project": "sopranosgpt",
   "tokenizer_train_stories": 2000,
   "validation_stories": 16,
-  "shuffle_buffer": 256
+  "shuffle_buffer": 256,
+  "training_config": "configs/tinystories.json"
 }

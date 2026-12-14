@@ -18,6 +18,9 @@ def load(data, context_len, batch_size):
     ).to(device)
 
 
+# STANDARD REPLACEMENT: torch.utils.data.Dataset/IterableDataset + DataLoader.
+# Return CPU tensors from workers; use pin_memory and transfer in the trainer.
+# Token packing, exact target coverage, and domain metadata still need explicit code.
 class DataLoader:
     def __init__(self, data, context_len, batch_size, device=device):
         if context_len <= 0 or batch_size <= 0:

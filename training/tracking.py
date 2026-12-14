@@ -15,7 +15,7 @@ def experiment(config, directory):
                     entity=settings.get('entity'), name=settings.get('name'),
                     mode=settings.get('mode', 'online'), dir=str(directory),
                     job_type=settings.get('job_type', 'pretrain'),
-                    config={key: config[key] for key in ('model', 'training', 'optimizer', 'pretraining')},
+                    config={key: config[key] for key in ('model', 'training', 'optimizer', 'pretraining', 'data', 'experiments') if key in config},
                     save_code=False) as run:
         run.define_metric('optimizer_step')
         run.define_metric('*', step_metric='optimizer_step')

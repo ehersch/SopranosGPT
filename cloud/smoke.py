@@ -9,6 +9,9 @@ ROOT = Path(__file__).resolve().parents[1] if modal.is_local() else Path('/app')
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 SETTINGS = json.loads((ROOT / 'configs/modal_smoke.json').read_text())
+TRAINING_CONFIG = Path(SETTINGS.get('training_config', 'configs/tinystories.json'))
+if TRAINING_CONFIG.is_absolute() or '..' in TRAINING_CONFIG.parts:
+    raise ValueError('training_config must be a path within this repository')
 app = modal.App('sopranosgpt-smoke')
 volume = modal.Volume.from_name(SETTINGS['volume'], create_if_missing=True)
 image = (modal.Image.debian_slim(python_version='3.12')
@@ -16,13 +19,14 @@ image = (modal.Image.debian_slim(python_version='3.12')
                          'datasets>=3.0')
          .env({'PYTHONPATH': '/app'})
          .add_local_dir(ROOT / 'model', '/app/model', ignore=['__pycache__'])
+         .add_local_dir(ROOT / 'moe_model', '/app/moe_model', ignore=['__pycache__'])
          .add_local_dir(ROOT / 'optim', '/app/optim', ignore=['__pycache__'])
          .add_local_dir(ROOT / 'tokenizer', '/app/tokenizer', ignore=['__pycache__'])
          .add_local_dir(ROOT / 'training', '/app/training', ignore=['__pycache__'])
          .add_local_dir(ROOT / 'cloud', '/app/cloud', ignore=['__pycache__'])
          .add_local_file(ROOT / 'config.py', '/app/config.py')
          .add_local_file(ROOT / 'study/data.py', '/app/study/data.py')
-         .add_local_file(ROOT / 'configs/tinystories.json', '/app/configs/tinystories.json')
+         .add_local_file(ROOT / TRAINING_CONFIG, '/app/' + TRAINING_CONFIG.as_posix())
          .add_local_file(ROOT / 'configs/modal_smoke.json', '/app/configs/modal_smoke.json'))
 
 
@@ -43,7 +47,7 @@ def smoke(steps: int, identifier: str):
         raise RuntimeError('Smoke test requires a CUDA GPU with BF16 support')
     output = Path('/artifacts/smoke') / identifier
     output.mkdir(parents=True)
-    config = json.loads(Path('/app/configs/tinystories.json').read_text())
+    config = json.loads((Path('/app') / TRAINING_CONFIG).read_text())
     size = config['tokenizer']['vocab_size']
     config['paths'].update(data_dir='/artifacts/data', checkpoint=str(output / 'last.pt'))
     config['tokenizer']['output_dir'] = f'/artifacts/tokenizers/tinystories-v{size}-smoke-fit{SETTINGS["tokenizer_train_stories"]}'
@@ -96,7 +100,7 @@ def main(steps: int = SETTINGS['steps'], project: str = SETTINGS['wandb_project'
     identifier = datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S') + '-' + uuid4().hex[:6]
     output = ROOT / 'artifacts/smoke-runs' / identifier
     output.mkdir(parents=True)
-    config = json.loads((ROOT / 'configs/tinystories.json').read_text())
+    config = json.loads((ROOT / TRAINING_CONFIG).read_text())
     config['pretraining'].update(max_steps=steps, save_interval=steps, eval_interval=max(1, steps // 2),
         tokenizer_train_stories=SETTINGS['tokenizer_train_stories'],
         validation_stories=SETTINGS['validation_stories'], shuffle_buffer=SETTINGS['shuffle_buffer'])

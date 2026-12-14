@@ -34,3 +34,7 @@ __pycache__/
 wandb/
 /artifacts/smoke-runs/
 /study/logs/
+
+# Generated multi-domain corpus and checkpoints
+/data/expertogenesis/
+/checkpoints/expertogenesis/

@@ -7,6 +7,8 @@ import pickle
 import torch
 
 from config import DEFAULT_CONFIG, load_config, get_device, build_model, load_weights
+# STANDARD REPLACEMENT: new HF-tokenizer checkpoints need a matching tokenizer
+# adapter here. Keep legacy BPE support for existing TinyStories/Sopranos weights.
 from tokenizer.tokenizer import decode, encode, pre_tokenizer
 
 
