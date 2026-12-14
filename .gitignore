@@ -1,5 +1,36 @@
+# Python and local tooling
 __pycache__/
 *.py[cod]
 .venv/
+.pytest_cache/
 .DS_Store
+
+# Local credentials
+.env
+.env.*
+!.env.example
+.netrc
+.modal.toml
+
+# Model weights, token arrays, and temporary outputs
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.tmp
+*.log
+
+# Downloaded corpora and generated dataset splits
+/data/raw/
+/data/corpus.txt
+/data/train.txt
+/data/val.txt
+/data/test.txt
+/data/tokenized/
+/data/tinystories/
+/data/tokenizer.pkl
+
+# Runtime tracking and logs; curated study metrics and plots remain trackable
 wandb/
+/artifacts/smoke-runs/
+/study/logs/
