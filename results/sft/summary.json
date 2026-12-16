@@ -1,0 +1,17 @@
+{
+  "best_epoch": 1,
+  "best_step": 816,
+  "best_validation": {
+    "response_loss": 1.4459319721994943,
+    "response_bpb": 1.349369153528383,
+    "response_token_accuracy": 0.7064065140574589,
+    "supervised_tokens": 13018
+  },
+  "last_validation": {
+    "response_loss": 1.4546692675755932,
+    "response_bpb": 1.3575229512812883,
+    "response_token_accuracy": 0.704025195882624,
+    "supervised_tokens": 13018
+  },
+  "epochs_completed": 2
+}

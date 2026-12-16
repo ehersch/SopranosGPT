@@ -14,7 +14,7 @@ from tokenizer.tokenizer import decode, encode, pre_tokenizer
 
 
 @torch.inference_mode()
-def generate(model, tokens, max_new_tokens=100, temperature=0.8, top_k=50):
+def generate(model, tokens, max_new_tokens=100, temperature=0.8, top_k=50, stop_token_ids=None):
     """Return prompt and sampled tokens, using a sliding context window."""
     model.eval()
     context_len = model.embedding.pos_embed.num_embeddings
@@ -31,6 +31,10 @@ def generate(model, tokens, max_new_tokens=100, temperature=0.8, top_k=50):
             else:
                 next_token = torch.multinomial(torch.softmax(logits, dim=-1), 1)
         tokens = torch.cat((tokens, next_token), dim=1)
+        if stop_token_ids and tokens.shape[1] >= len(stop_token_ids):
+            suffix = torch.tensor(stop_token_ids, device=tokens.device)
+            if torch.all(tokens[:, -len(stop_token_ids):] == suffix):
+                break
     return tokens
 
 
@@ -53,6 +57,7 @@ def main():
     )
     parser.add_argument("--device", choices=["cpu", "cuda", "mps"])
     parser.add_argument("--seed", type=int)
+    parser.add_argument("--stop-text", help="End generation at this text delimiter")
     args = parser.parse_args()
     config = load_config(args.config)
     for key in ("max_new_tokens", "temperature", "top_k"):
@@ -80,8 +85,13 @@ def main():
         dtype=torch.long,
         device=device,
     )
-    output = generate(model, tokens, args.max_new_tokens, args.temperature, args.top_k)
-    print(decode(output[0].tolist(), tokenizer["vocab"]))
+    stop_text = args.stop_text or config["inference"].get("stop_text")
+    stop_ids = encode(pre_tokenizer(stop_text), tokenizer["merges"]) if stop_text else None
+    output = generate(model, tokens, args.max_new_tokens, args.temperature, args.top_k, stop_ids)
+    continuation = decode(output[0, tokens.shape[1]:].tolist(), tokenizer["vocab"])
+    if stop_text:
+        continuation = continuation.split(stop_text, 1)[0]
+    print(prompt + continuation)
 
 
 if __name__ == "__main__":

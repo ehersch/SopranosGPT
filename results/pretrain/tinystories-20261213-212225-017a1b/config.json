@@ -1,0 +1,41 @@
+{
+  "model": {
+    "context_len": 512,
+    "d": 256,
+    "dropout": 0.1,
+    "mlp_dim": 1024,
+    "num_heads": 8,
+    "num_layers": 12
+  },
+  "optimizer": {
+    "b1": 0.9,
+    "b2": 0.95,
+    "cosine": 0,
+    "eps": 1e-08,
+    "grad_clip": 1,
+    "peak_lr": 0.0003,
+    "warmup": 0.02,
+    "weight_decay": 0.1
+  },
+  "pretraining": {
+    "dataset": "roneneldan/TinyStories",
+    "eval_interval": 1000,
+    "full_dataset": true,
+    "max_steps": 25508,
+    "revision": "main",
+    "save_interval": 1000,
+    "seed": 42,
+    "separator": "\n\n",
+    "shuffle_buffer": 10000,
+    "threads": 4,
+    "tokenizer_train_stories": 10000,
+    "validation_stories": 1000
+  },
+  "training": {
+    "batch_size": 16,
+    "epochs": 1,
+    "gradient_accumulation_steps": 4,
+    "log_interval": 100,
+    "precision": "bf16"
+  }
+}

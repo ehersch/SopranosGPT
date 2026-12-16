@@ -1,0 +1,32 @@
+[
+  {
+    "kind": "validation_story_prefix",
+    "source_split": "validation",
+    "source_index": 0,
+    "prompt": "Spot. Spot saw the shiny car and said, \"Wow, Kitty, your car is so bright and clean!\" Kitty"
+  },
+  {
+    "kind": "validation_story_prefix",
+    "source_split": "validation",
+    "source_index": 1,
+    "prompt": "Once upon a time, in a big forest, there lived a rhinoceros named Roxy. Roxy loved to climb."
+  },
+  {
+    "kind": "validation_story_prefix",
+    "source_split": "validation",
+    "source_index": 2,
+    "prompt": "Once upon a time, in a small yard, there was a small daisy. The daisy had a name."
+  },
+  {
+    "kind": "general_question",
+    "prompt": "Question: What is the capital of France?\nAnswer:"
+  },
+  {
+    "kind": "general_question",
+    "prompt": "Question: What is 2 + 3?\nAnswer:"
+  },
+  {
+    "kind": "general_question",
+    "prompt": "Question: Why does ice melt when it gets warm?\nAnswer:"
+  }
+]

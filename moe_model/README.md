@@ -1,46 +1,43 @@
-# Transformer implementation
+# Mixture-of-experts transformer
 
-The active TinyStories model has **10,654,976 parameters**, vocabulary 4096,
-12 blocks, hidden dimension 256, 8 attention heads (32 dimensions each),
-MLP dimension 1024, and context length 512. It uses learned absolute positional
-embeddings, causal self-attention, GELU MLPs, pre-RMSNorm, a final RMSNorm, and
-input/output weight tying. Dropout is 0.1 in the current configuration.
+This package implements a separate sparse MoE decoder with causal SDPA attention,
+learned positions, pre-RMSNorm, GELU experts and tied input/output embeddings.
+Each token routes to its top `active_experts` out of `num_experts`; selected
+weights retain their full-softmax probabilities when combining expert outputs
+(the selected weights are not renormalized). A single expert
+uses an ordinary dense MLP.
 
-See the [architecture and parameter breakdown](../README.md#current-model-architecture)
-and [active configuration](../configs/tinystories.json).
+`mlp_dim` is the **sum of all expert hidden widths**, so each expert has width
+`mlp_dim / num_experts`. It must divide evenly. For example, 16 experts of width
+512 require `mlp_dim=8192`. Dense model parameter counts do not describe this model.
 
-## Normalization
+| File | Purpose |
+| --- | --- |
+| `model.py` | Model and optional routing diagnostics (`MoEOutput`) |
+| `layer.py` | Top-k routing, expert dispatch and auxiliary routing losses |
+| `data.py` | Five-domain dataset preparation |
+| `train.py` | Multi-domain training and evaluation |
+| `experiments/` | Experiment collection, plots and preserved smoke results |
 
-Pre-norm keeps normalization out of the main residual stream. Only the input to the attention or MLP branch is normalized.
+[Four-expert example and configuration](../docs/moe.md) uses
+`configs/tinystories_moe.json`. The separate [five-domain training guide](../docs/expertogenesis-training.md)
+covers `configs/expertogenesis.json`, the approximately 84.4M-parameter model,
+16 experts with top-4 routing, data preparation and Modal launch.
 
-## Legacy small-model parameter count
-
-The legacy configuration in `configs/default.json` has **448,704 trainable parameters** (about 0.45 million):
-vocabulary size 2,048, context length 256, model dimension 64, six blocks, and four
-attention heads. The feed-forward hidden dimension is 4 × 64 = 256.
-
-Each linear layer includes a bias. Each RMSNorm has one learned scale per feature
-and no bias.
-
-| Component | Calculation | Parameters |
-| --- | --- | ---: |
-| Token embeddings | 2,048 × 64 | 131,072 |
-| Position embeddings | 256 × 64 | 16,384 |
-| Q, K, V and output projections, per block | 4 × (64 × 64 + 64) | 16,640 |
-| Feed-forward network, per block | (64 × 256 + 256) + (256 × 64 + 64) | 33,088 |
-| Two RMSNorms, per block | 2 × 64 | 128 |
-| Six complete blocks | 6 × (16,640 + 33,088 + 128) | 299,136 |
-| Final RMSNorm | 64 | 64 |
-| Language modeling head: additional parameters | Bias only; weights tied to token embeddings | 2,048 |
-
-Total: **131,072 + 16,384 + 299,136 + 64 + 2,048 = 448,704**.
-
-Weight tying makes `lm_head.weight` and the token embedding weight the same
-parameter, so their 131,072 values are counted only once. Splitting attention into
-four heads does not add parameters: it reshapes the existing projected features.
-
-The count was verified on an instance with this configuration using:
-
-```python
-sum(p.numel() for p in model.parameters() if p.requires_grad)
+```sh
+./scripts/run_moe_pilot.sh
 ```
+
+Read the training guide for required data and cloud setup before launching.
+[Experiment records](experiments/README.md) distinguish smoke measurements from
+full training results. [Migration notes](../docs/expertogenesis-migration.md)
+record design decisions and remaining replacement work.
+
+## Looped depth
+
+The [looped five-domain configuration](../configs/expertogenesis_looped.json) sets
+`num_loops=3`: eight shared blocks produce 24 effective layers. It retains 16
+experts/top-4 and the baseline parameter count. Both ordinary forward and routing
+forward execute every loop; auxiliary losses average across effective depth.
+See the [looped training guide](../docs/expertogenesis-training.md#looped-five-domain-experiment)
+for launch commands, routing overlap metrics and checkpoint semantics.

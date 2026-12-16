@@ -25,8 +25,9 @@ def main():
     dataloader = DataLoader(data, context_len=config["model"]["context_len"],
                             batch_size=config["training"]["batch_size"], device=device)
     model = build_model(config, device)
-    if args.init_from:
-        load_weights(model, args.init_from, device, tokenizer_path=config["paths"]["tokenizer"])
+    init_from = args.init_from or config["paths"].get("pretrained_checkpoint")
+    if init_from:
+        load_weights(model, init_from, device, tokenizer_path=config["paths"]["tokenizer"])
     options = dict(config["optimizer"])
     options.setdefault("total_steps", len(dataloader) * config["training"]["epochs"])
     optimizer = AdamW(model.parameters(), **options)

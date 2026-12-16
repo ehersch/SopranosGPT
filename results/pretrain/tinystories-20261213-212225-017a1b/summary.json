@@ -1,0 +1,13 @@
+{
+  "_runtime": 38279.142,
+  "_step": 281,
+  "_timestamp": 1797235832.4313285,
+  "_wandb.runtime": 38279.142,
+  "gpu_memory_mb": 163.08203125,
+  "learning_rate": 0,
+  "optimizer_step": 25508,
+  "tokens_seen": 835820302,
+  "train_loss": 1.2033908367156982,
+  "train_tokens_per_second": 21969.00226610408,
+  "validation_bpb": 0.7056218297867028
+}

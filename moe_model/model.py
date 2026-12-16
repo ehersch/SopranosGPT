@@ -26,8 +26,13 @@ class SopranosGPT(nn.Module):
         mlp_dim=None,
         num_experts=1,
         active_experts=1,
+        num_loops=1,
     ):
         super().__init__()
+        if type(num_loops) is not int or num_loops < 1:
+            raise ValueError("num_loops must be a positive integer")
+        self.num_loops = num_loops
+        self.effective_depth = num_layers * num_loops
 
         # NEW EXPERIMENT: specify initialization explicitly (including embeddings and
         # router), rather than assuming nn.Embedding/nn.Linear defaults match an HF LM.
@@ -58,14 +63,20 @@ class SopranosGPT(nn.Module):
     def forward(self, x, valid_mask=None, return_router=False):
         hidden = self.embedding(x)
         if not return_router:
-            return self.lm_head(self.final_norm(self.layers(hidden)))
+            for loop in range(self.num_loops):
+                for layer in self.layers:
+                    layer.current_loop = loop
+                    hidden = layer(hidden)
+            return self.lm_head(self.final_norm(hidden))
         valid = torch.ones_like(x, dtype=torch.bool) if valid_mask is None else valid_mask
         if not valid.any():
             raise ValueError("Batch has no valid targets")
         balances, zs, selections = [], [], []
-        for layer in self.layers:
-            hidden, balance, z, selected = layer(hidden, valid, return_router=True)
-            balances.append(balance); zs.append(z); selections.append(selected)
+        for loop in range(self.num_loops):
+            for layer in self.layers:
+                layer.current_loop = loop
+                hidden, balance, z, selected = layer(hidden, valid, return_router=True)
+                balances.append(balance); zs.append(z); selections.append(selected)
         return MoEOutput(self.lm_head(self.final_norm(hidden)),
                          torch.stack(balances).mean(), torch.stack(zs).mean(), selections)
 

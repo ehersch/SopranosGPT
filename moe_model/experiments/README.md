@@ -40,3 +40,12 @@ controlled cross-domain examples, multiple seeds, and matched token statistics.
 Launching a Modal job requires explicit user approval. The smoke-only entrypoint
 `cloud/moe_pretrain.py::smoke_test` stops after five optimizer updates and does
 not transition to the pilot.
+
+## Main 1B-token study
+
+Run `./scripts/run_moe_pilot.sh --routing-study` for the 84M looped model, 200M
+training tokens per source, and eight fixed held-out document probes per domain.
+[Study configuration and continuation](../../docs/expertogenesis-training.md#main-routing-study-1b-tokens)
+describe sampling, automatic six-hour checkpoint continuation, and artifact paths.
+The study records routing and activations by effective depth; expert gradient and
+ablation arrays use physical layers because their weights are shared across loops.

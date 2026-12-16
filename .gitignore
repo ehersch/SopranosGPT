@@ -38,3 +38,6 @@ wandb/
 # Generated multi-domain corpus and checkpoints
 /data/expertogenesis/
 /checkpoints/expertogenesis/
+
+# Generated supervised dialogue records
+/data/sopranos_sft/

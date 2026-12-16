@@ -1,0 +1,364 @@
+{
+  "validation_examples": 128,
+  "seed": 42,
+  "example_ids": [
+    "s01e05:127:1",
+    "s06e19:347:1",
+    "s05e13:247:1",
+    "s05e13:298:1",
+    "s05e03:501:1",
+    "s06e11:119:1",
+    "s01e05:40:1",
+    "s06e12:40:1",
+    "s05e13:326:1",
+    "s05e03:87:2",
+    "s05e13:499:1",
+    "s05e13:428:1",
+    "s06e11:320:4",
+    "s06e19:165:2",
+    "s05e13:107:1",
+    "s05e13:507:1",
+    "s01e05:82:6",
+    "s01e05:57:3",
+    "s05e03:397:3",
+    "s05e03:396:2",
+    "s05e03:47:2",
+    "s06e11:484:3",
+    "s06e11:87:1",
+    "s06e19:63:3",
+    "s05e03:173:2",
+    "s01e12:385:7",
+    "s05e03:347:1",
+    "s01e12:346:1",
+    "s01e05:81:4",
+    "s06e12:18:1",
+    "s06e12:629:1",
+    "s05e03:87:1",
+    "s06e19:394:1",
+    "s05e13:432:2",
+    "s06e11:544:2",
+    "s06e11:312:1",
+    "s05e03:483:1",
+    "s05e13:470:3",
+    "s01e12:162:1",
+    "s01e12:384:4",
+    "s06e19:333:1",
+    "s06e11:319:2",
+    "s01e05:186:3",
+    "s01e05:307:1",
+    "s06e11:286:3",
+    "s06e11:512:4",
+    "s06e12:122:1",
+    "s05e13:237:1",
+    "s01e12:208:1",
+    "s05e13:30:2",
+    "s05e03:574:1",
+    "s06e11:77:1",
+    "s06e12:156:5",
+    "s05e13:39:1",
+    "s05e13:49:3",
+    "s05e03:231:1",
+    "s05e13:364:1",
+    "s01e05:328:1",
+    "s05e13:269:1",
+    "s01e12:448:2",
+    "s06e11:272:1",
+    "s06e19:70:1",
+    "s06e19:295:1",
+    "s06e19:300:3",
+    "s05e03:467:1",
+    "s01e12:200:3",
+    "s01e05:242:2",
+    "s05e03:477:1",
+    "s05e03:518:1",
+    "s06e19:523:1",
+    "s05e13:88:1",
+    "s05e13:49:2",
+    "s01e12:440:1",
+    "s01e05:612:2",
+    "s06e12:179:1",
+    "s05e03:282:3",
+    "s06e12:395:1",
+    "s05e03:326:1",
+    "s05e13:175:1",
+    "s05e13:433:3",
+    "s01e12:203:1",
+    "s05e13:205:1",
+    "s05e03:281:2",
+    "s05e03:416:1",
+    "s05e13:469:2",
+    "s05e03:283:4",
+    "s01e05:241:1",
+    "s06e19:127:1",
+    "s01e05:271:1",
+    "s05e03:87:3",
+    "s05e03:263:2",
+    "s01e12:393:3",
+    "s06e11:363:1",
+    "s01e12:502:1",
+    "s06e12:552:1",
+    "s06e11:318:1",
+    "s05e03:393:3",
+    "s01e05:237:1",
+    "s01e05:308:3",
+    "s05e13:394:1",
+    "s05e03:224:1",
+    "s01e05:185:1",
+    "s01e12:541:1",
+    "s06e19:160:1",
+    "s05e13:196:3",
+    "s05e03:117:1",
+    "s01e12:456:3",
+    "s06e11:437:1",
+    "s06e12:515:1",
+    "s06e11:323:1",
+    "s01e05:204:1",
+    "s05e13:386:1",
+    "s05e03:147:1",
+    "s06e19:238:1",
+    "s05e13:421:1",
+    "s01e12:330:1",
+    "s06e19:527:1",
+    "s06e11:39:1",
+    "s05e03:367:3",
+    "s01e12:386:9",
+    "s06e12:69:1",
+    "s01e12:53:2",
+    "s06e19:216:1",
+    "s05e03:158:1",
+    "s05e13:238:2",
+    "s05e03:392:1",
+    "s05e13:462:1",
+    "s05e03:44:4"
+  ],
+  "intervention": "Deterministic unrelated prompt from a different validation episode; targets unchanged. This is not a causal proof of semantic understanding.",
+  "dataset_audit": {
+    "training_examples": 3262,
+    "unique_normalized_responses": 2833,
+    "marker_tokens": 39144,
+    "all_supervised_tokens": 88089,
+    "marker_fraction": 0.44436876340973336,
+    "mean_content_tokens": 15.00459840588596,
+    "responses_at_most_5_content_tokens": 632,
+    "most_common_responses": [
+      [
+        "yeah.",
+        76
+      ],
+      [
+        "no.",
+        42
+      ],
+      [
+        "what?",
+        21
+      ],
+      [
+        "i don't know.",
+        18
+      ],
+      [
+        "all right.",
+        16
+      ],
+      [
+        "hey.",
+        16
+      ],
+      [
+        "thank you.",
+        15
+      ],
+      [
+        "good.",
+        13
+      ],
+      [
+        "i know.",
+        12
+      ],
+      [
+        "okay.",
+        11
+      ],
+      [
+        "absolutely.",
+        8
+      ],
+      [
+        "fine.",
+        8
+      ],
+      [
+        "yes.",
+        7
+      ],
+      [
+        "sure.",
+        7
+      ],
+      [
+        "that's right.",
+        7
+      ],
+      [
+        "nothing.",
+        6
+      ],
+      [
+        "take it easy.",
+        6
+      ],
+      [
+        "hi.",
+        6
+      ],
+      [
+        "i'm sorry.",
+        6
+      ],
+      [
+        "come on.",
+        6
+      ]
+    ]
+  },
+  "models": {
+    "cpt": {
+      "metrics": {
+        "correct": {
+          "content": {
+            "loss_nats": 2.624906662661868,
+            "accuracy": 0.47285954113038614,
+            "tokens": 1787
+          },
+          "marker": {
+            "loss_nats": 8.59330685933431,
+            "accuracy": 0.06966145833333333,
+            "tokens": 1536
+          }
+        },
+        "shuffled": {
+          "content": {
+            "loss_nats": 2.674322545628476,
+            "accuracy": 0.4672635702294348,
+            "tokens": 1787
+          },
+          "marker": {
+            "loss_nats": 8.378341356913248,
+            "accuracy": 0.06966145833333333,
+            "tokens": 1536
+          }
+        },
+        "no_context": {
+          "content": {
+            "loss_nats": 2.6593319765335366,
+            "accuracy": 0.47229994404029096,
+            "tokens": 1787
+          },
+          "marker": {
+            "loss_nats": 8.28958773612976,
+            "accuracy": 0.07096354166666667,
+            "tokens": 1536
+          }
+        }
+      },
+      "context_gain_nats": 0.04941588296660804,
+      "samples": [
+        {
+          "prompt": "How are you?",
+          "response": "- Most to help me in the garden.\n- Carmine.\n- How are you doing? - Yeah, I was just working there.\n- What "
+        },
+        {
+          "prompt": "What happened to the money?",
+          "response": "- Right, hey, it's not right.\n- Those me over there.\n- What are you doing, Ton'.\n- Nah, how was I talking"
+        },
+        {
+          "prompt": "Hey Ton, where did Carm go?",
+          "response": "- Oh, I've been playing with you.\n- I didn't know.\n- You know what? - No, I don't know.\n- What? - S"
+        },
+        {
+          "prompt": "I lost my keys.",
+          "response": "- I just told you about your old man.\n- I mean he's gonna do it.\n- - I don't know.\n- I'm sorry.\n-"
+        },
+        {
+          "prompt": "Do you want some coffee?",
+          "response": "- Yes, I'd like to talk to you? - Yeah, I don't know.\nI thought you were a good kid.\n- What, fuck "
+        },
+        {
+          "prompt": "I think somebody is following me.",
+          "response": "- I want you to know you are talking about me and you don't know.\n- I'll take you to the hospital.\n- I'll be here."
+        }
+      ],
+      "checkpoint": "/Users/ethanhersch/Documents/Documents/exploration/SopranosGPT/configs/../checkpoints/sopranos_cpt/best.pt"
+    },
+    "sft": {
+      "metrics": {
+        "correct": {
+          "content": {
+            "loss_nats": 2.5965151026319644,
+            "accuracy": 0.4885282596530498,
+            "tokens": 1787
+          },
+          "marker": {
+            "loss_nats": 0.02478199525527695,
+            "accuracy": 0.9876302083333334,
+            "tokens": 1536
+          }
+        },
+        "shuffled": {
+          "content": {
+            "loss_nats": 2.6300893312869422,
+            "accuracy": 0.4868494683827644,
+            "tokens": 1787
+          },
+          "marker": {
+            "loss_nats": 0.02604324638802306,
+            "accuracy": 0.9869791666666666,
+            "tokens": 1536
+          }
+        },
+        "no_context": {
+          "content": {
+            "loss_nats": 2.624660242184221,
+            "accuracy": 0.485170677112479,
+            "tokens": 1787
+          },
+          "marker": {
+            "loss_nats": 0.02656849575942033,
+            "accuracy": 0.98828125,
+            "tokens": 1536
+          }
+        }
+      },
+      "context_gain_nats": 0.033574228654977833,
+      "samples": [
+        {
+          "prompt": "How are you?",
+          "response": "I don't know what happened."
+        },
+        {
+          "prompt": "What happened to the money?",
+          "response": "I don't know, I told you not to be a doctor."
+        },
+        {
+          "prompt": "Hey Ton, where did Carm go?",
+          "response": "I don't know, I don't know."
+        },
+        {
+          "prompt": "I lost my keys.",
+          "response": "I don't know what happened."
+        },
+        {
+          "prompt": "Do you want some coffee?",
+          "response": "No."
+        },
+        {
+          "prompt": "I think somebody is following me.",
+          "response": "I don't know, I guess."
+        }
+      ],
+      "checkpoint": "/Users/ethanhersch/Documents/Documents/exploration/SopranosGPT/configs/../checkpoints/sopranos_sft/best.pt"
+    }
+  }
+}

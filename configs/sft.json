@@ -1,0 +1,49 @@
+{
+  "model": {
+    "context_len": 512,
+    "num_layers": 12,
+    "d": 256,
+    "num_heads": 8,
+    "dropout": 0.1,
+    "mlp_dim": 1024
+  },
+  "training": {
+    "epochs": 3,
+    "batch_size": 4,
+    "gradient_accumulation_steps": 1,
+    "log_interval": 25,
+    "seed": 42,
+    "threads": 4,
+    "precision": "auto",
+    "early_stopping": {
+      "patience": 1,
+      "min_delta": 0.001
+    }
+  },
+  "optimizer": {
+    "lr": 1e-05,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.1,
+    "grad_clip": 1.0
+  },
+  "inference": {
+    "max_new_tokens": 100,
+    "temperature": 0.8,
+    "top_k": 50,
+    "stop_text": "\n<END_REPLY>"
+  },
+  "device": "auto",
+  "paths": {
+    "data_dir": "../data/sopranos_sft",
+    "checkpoint": "../checkpoints/sopranos_sft/last.pt",
+    "pretrained_checkpoint": "../checkpoints/sopranos_cpt/best.pt"
+  },
+  "tokenizer": {
+    "vocab_size": 4096,
+    "output_dir": "../data/sopranos_cpt/vocab_{vocab_size}"
+  }
+}

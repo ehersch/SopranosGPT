@@ -40,6 +40,13 @@ class MoETest(unittest.TestCase):
             result=run(c,'cpu');self.assertEqual(result['tokens_seen'],160)
             state=torch.load(root/'out/last.pt',weights_only=True)
             self.assertEqual(state['tokens_seen'],160)
+            routing=json.loads((root/'out/routing.json').read_text())
+            loops=c['model'].get('num_loops',1)
+            self.assertEqual(routing['num_loops'],loops)
+            self.assertEqual(len(routing['selection_probability'][0]),loops*c['model']['num_layers'])
+            self.assertEqual(len(routing['previous_loop_expert_overlap'][0]),loops-1)
+            for depth in routing['selection_probability'][0]:
+                self.assertAlmostEqual(sum(depth),c['model']['active_experts'],places=5)
             rows=[json.loads(row) for row in (root/'out/experiments/measurements.jsonl').read_text().splitlines()]
             self.assertEqual([r['step'] for r in rows if r['kind']=='training'],[1,2,3,4,5])
             probes=[r for r in rows if r['kind']=='probe']

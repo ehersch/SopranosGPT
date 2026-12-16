@@ -34,13 +34,13 @@ def render(directory):
                       ('output_rms','Expert output RMS before gating'),('gated_output_rms','Gated expert output RMS'),
                       ('selected_gate_mean','Mean gate weight conditional on selection')]:
         data=np.array([d[key] for d in final['domains']]).transpose(1,0,2)
-        panel(data,label,f'{key}.png',[f'Layer {i}' for i in range(layers)])
+        panel(data,label,f'{key}.png',[f'{"Physical layer" if key in ("gradient_norm", "relative_gradient_norm") else "Effective depth"} {i}' for i in range(len(data))])
     if 'ablation_delta_bpb' in final:
         data=np.array(final['ablation_delta_bpb']).transpose(0,2,1)
-        panel(data,'BPB increase when expert contribution is zeroed (positive = harmful)','ablation.png',[f'Layer {i}' for i in range(layers)],True)
+        panel(data,'BPB increase when expert contribution is zeroed (positive = harmful)','ablation.png',[f'Physical layer {i}' for i in range(len(data))],True)
     fig,axes=plt.subplots(1,2,figsize=(12,4))
     train=[r for r in rows if r['kind']=='training']
-    for layer in range(layers):
+    for layer in range(len(train[0]['gradient_norm']) if train else 0):
         axes[0].plot([r['step'] for r in train],[np.mean(r['gradient_norm'][layer]) for r in train],marker='.',label=f'L{layer}')
     axes[0].set(xlabel='Optimizer update',ylabel='Mean expert gradient norm before clipping',title='Training gradients (LM + auxiliary losses)');axes[0].legend(ncol=2)
     for i,domain in enumerate(domains):
@@ -50,7 +50,7 @@ def render(directory):
     summary={'steps':[r['step'] for r in probes],'domains':domains,'final_probe_bpb':{d['domain']:d['bpb'] for d in final['domains']},
              'max_ablation_delta_bpb':float(np.max(final.get('ablation_delta_bpb',[0]))),
              'min_ablation_delta_bpb':float(np.min(final.get('ablation_delta_bpb',[0]))),
-             'interpretation':'Five updates validate diagnostics, not mature specialization. Probes are small contiguous domain prefixes.'}
+             'interpretation':'Fixed held-out probe measurements; read protocol.json for document coverage and sampling. Routing frequency alone does not establish functional specialization.'}
     (root/'summary.json').write_text(json.dumps(summary,indent=2))
     return summary
 

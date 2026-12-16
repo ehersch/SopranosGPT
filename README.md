@@ -2,8 +2,15 @@
 
 A decoder-only causal transformer built in PyTorch. The current model is
 pretrained from scratch on TinyStories, then adapted to Sopranos dialogue by
-continued pretraining. Supervised fine-tuning is a later stage; an SFT trainer
-is not implemented yet.
+continued pretraining and response-only supervised fine-tuning (SFT). Local
+training logs, checkpoints and evaluation reports cover all three stages.
+
+![Learning curves for all three training stages](results/learning_curves.png)
+
+[Results and metric definitions](results/README.md) · [SFT workflow](docs/sft.md)
+
+Rebuild this figure offline with
+`uv run --extra study python results/plot_learning_curves.py`.
 
 ## Current model architecture
 
@@ -88,7 +95,7 @@ model/         Dense embeddings, attention, RMSNorm and transformer blocks
 moe_model/     Sparse MoE model and per-token expert routing
 optim/         Custom AdamW, scheduling and global norm clipping
 loss/          Original cross-entropy implementation
-training/      TinyStories pretraining, Sopranos CPT and W&B tracking
+training/      TinyStories pretraining, Sopranos CPT, response-only SFT and W&B tracking
 cloud/         Modal full-training and smoke-test launchers
 scripts/       Detached full-pretraining launch command
 generation/   Autoregressive inference
@@ -141,7 +148,7 @@ uv run --extra pretrain python -m training.pretrain --device cuda --precision bf
 uv run python -m generation.inference --config path/to/config.json "Once upon a time"
 ```
 
-**Later: Sopranos continued pretraining using the saved TinyStories tokenizer:**
+**Sopranos continued pretraining using the saved TinyStories tokenizer:**
 
 ```sh
 uv run python -m tokenizer.tokenizer --config configs/cpt.json --encode-only
@@ -150,6 +157,17 @@ uv run python -m training.cpt --config configs/cpt.json --init-from path/to/last
 
 CPT defaults to LR 5e-5 and at most 10 epochs with validation early stopping.
 Reuse the exact pretrained tokenizer. [CPT workflow](docs/tinystories.md#sopranos-continued-pretraining-later).
+
+**Response-only supervised fine-tuning:**
+
+```sh
+uv run python -m data.build_sft
+OMP_NUM_THREADS=4 uv run python -m training.sft --config configs/sft.json
+```
+
+The default SFT output directory already contains a completed local run. Choose a
+fresh `paths.checkpoint` in a copied config before training again. See the
+[SFT guide](docs/sft.md) for checkpoint selection and the required inference prompt.
 
 **Legacy checkpoint evaluation and ablations:**
 
@@ -189,12 +207,13 @@ Use [configs/tinystories_moe.json](configs/tinystories_moe.json) for the separat
 4-expert, top-2 example. [MoE configuration and launch instructions](docs/moe.md)
 cover local training, Modal selection, and expert-width semantics.
 
-## Planned 84M multi-domain MoE experiment
+## 84M multi-domain MoE experiment
 
 [Expertogenesis migration plan](docs/expertogenesis-migration.md) maps custom
 components to standard PyTorch/Hugging Face replacements and specifies the
-8-layer, 16-expert/top-4 model and five-domain data plan. RMSNorm, softmax and SDPA now use standard PyTorch implementations. The new
-84M architecture and multi-domain trainer are not yet implemented. Source annotations use `STANDARD REPLACEMENT`, `NEW EXPERIMENT`,
+8-layer, 16-expert/top-4 model and five-domain data plan. RMSNorm, softmax and SDPA now use standard PyTorch implementations. The separate
+84M architecture and multi-domain trainer are implemented in `moe_model/` and
+`cloud/moe_pretrain.py`; see the training guide below. Source annotations use `STANDARD REPLACEMENT`, `NEW EXPERIMENT`,
 and `KEEP DEFAULT`/`KEEP CUSTOM` markers.
 
 ## Standard PyTorch primitives and older checkpoints
@@ -217,3 +236,11 @@ The separate [MoE training guide](docs/expertogenesis-training.md) covers the
 launcher, W&B metrics, and persistent checkpoints. Its configuration is
 [`configs/expertogenesis.json`](configs/expertogenesis.json); launch with
 `./scripts/run_moe_pilot.sh`.
+
+### Looped five-domain MoE
+
+[Looped configuration](configs/expertogenesis_looped.json): 8 shared layers × 3
+passes = 24 effective layers, 16 experts/top-4 and 84.4M unique parameters.
+[Training and routing diagnostics](docs/expertogenesis-training.md#looped-five-domain-experiment)
+cover the separate experiment. Launch its smoke-then-pilot workflow with
+`./scripts/run_moe_pilot.sh --looped`.
