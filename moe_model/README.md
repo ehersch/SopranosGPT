@@ -41,3 +41,11 @@ experts/top-4 and the baseline parameter count. Both ordinary forward and routin
 forward execute every loop; auxiliary losses average across effective depth.
 See the [looped training guide](../docs/expertogenesis-training.md#looped-five-domain-experiment)
 for launch commands, routing overlap metrics and checkpoint semantics.
+
+
+## Research project location
+
+Future looped routing architecture experiments live in the standalone private
+[LoopedMoE repository](https://github.com/ehersch/LoopedMoE) (`../LoopedMoE`).
+This package remains as the historical SopranosGPT-compatible implementation.
+See [extraction details](../docs/looped-moe-extraction.md).

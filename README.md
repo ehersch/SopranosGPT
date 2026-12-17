@@ -244,3 +244,12 @@ passes = 24 effective layers, 16 experts/top-4 and 84.4M unique parameters.
 [Training and routing diagnostics](docs/expertogenesis-training.md#looped-five-domain-experiment)
 cover the separate experiment. Launch its smoke-then-pilot workflow with
 `./scripts/run_moe_pilot.sh --looped`.
+
+
+### Standalone routing research
+
+New attention/expert recurrence experiments live in the private
+[LoopedMoE repository](https://github.com/ehersch/LoopedMoE), alongside this project
+at `../LoopedMoE`. [Extraction details](docs/looped-moe-extraction.md) describe
+what moved into the standalone project. Historical MoE workflows remain here
+for compatibility and reproducibility.
