@@ -1,0 +1,89 @@
+{
+  "domains": [
+    "knowledge",
+    "programming",
+    "mathematics",
+    "stories",
+    "education"
+  ],
+  "settings": {
+    "enabled": true,
+    "probe_interval": 250,
+    "probe_tokens": 128,
+    "ablation": true,
+    "probe_documents_per_domain": 8,
+    "ablation_interval": 0,
+    "seed": 42,
+    "heldout_path": "/__modal/volumes/vo-csuyKSDYoaGdeiSNy6cYb7/expertogenesis/data-v1/heldout.json"
+  },
+  "probe_policy": "Seeded held-out document sample, fixed prefixes; documents shorter than prefix skipped",
+  "document_sha256": [
+    [
+      "2bc7594af54d29de9b2b32dfc9b87f501e74c6fba2e1c6fd78cfafd26c95f780",
+      "52e1d4937cd8c3bf49c071a6e34069082da896791b7b3225e407899b9caf214d",
+      "88732e75158d3752d1068f91d508b60a24efd45af97988445965fea187c64865",
+      "7fb2db011c6ea179b2c7d62df3cfe70c772d3fbd123c059bbd19b66c7ad6fdde",
+      "a84c7afb06b752e3e48373de538f15e6ff8940a3ed4110fd6cb1a76e617d7aaf",
+      "c648a3b22bd1f4a0243af1e2e1e3d330a4a26bfb9161afba586a96b1970bd312",
+      "41d55e622b89d2b1946a05556206f18461d94434cd1bcc14f7352b881e17e91d",
+      "f2dd0d5af19cc176cfb93360e04da8c5286187b5cce736721361f6df3bdf8c35"
+    ],
+    [
+      "59616128a27fd473b17677b0e0b22c5cbfce77502ae4baa16a6c9db7f7dabf36",
+      "087d912f2229da9ff3b6f0207153ff2b5b41db79233bd26aa44df688123daaee",
+      "9546a4d9ca45ba5ca251cb02c18128ee1fc4b361cc1d049e36cdb47fe8abdbb4",
+      "059204722a04fe459615052f149ec8cebe8299aa44c3163ff63a952f31b7065c",
+      "1b28d95dbd682d4311e73ec18a5a018e30618903fee74997752c8ca2f10b7e12",
+      "b810c4f3a33d6ffe224511f6710a8e3cf31608f973efc3e19caa1c3acf3cbbac",
+      "069024b3a5300338516307370fe50d0034bcf9a1f3d7316bd640591e1eb3541b",
+      "f903a09ced3fbcf08491640dd1c106026e6a2b71bdc9a806b227462f7d1fbcc9"
+    ],
+    [
+      "44aa5fbc74ae008ae6bc38eae31d62149d6554ac3fe1d16896d6aa99e19c6d36",
+      "e391e2ac0420eb33f53ea7cbca965f99f7d368fd4741657e627846d24e4b1180",
+      "fe4190b12877702adadc1a26e774dd198d4265e26f54743e35ae55421702f83a",
+      "30dd5a171cb40a1bccc3c6932fbcaba3183aafb652796f824a21b4945c369be0",
+      "242b09797964b4e5e51a4b7849fd2ddaa5ae93b8dbea3df38e84dfd80223530c",
+      "e7a751db4e96aaa7b7d1ac4de0fff2b53ab924d7c83c67ba0b891831a03773ec",
+      "0a6fb4ccc7c71d1fb52b9041d45a72094c55e0e6b60ccd34a0ce19d4441f8b9f",
+      "3ab84acc3ae5981e848bcea1ceb4699361cc584735bfdd7bdd18d23eb4f6be47"
+    ],
+    [
+      "5977a26e2dc70dc7af96fa939f77bb9cab39e150d6679bb1e67beda04ef4fa7e",
+      "b3c6b26114d27b13eabd87e5ed4c015866f615baca35114d292b0fd5116ea923",
+      "6200d94eb577250ef9a0a3adfbcbaa4ffa91dc7f4a9856d3b36f3b8044ffc293",
+      "1c21f44e7e93abd5210db31dc02e657d3d5c6236caa9ed7e350e2f7380ef196a",
+      "ad73e7615ee927fa42869eb5c48415d77f9f3d16f08e7b7b870dae8623ae8613",
+      "2241f49707698a158b5c8e6e4898f314c33e08f26aec0ea73bfa2e9d01fc962d",
+      "c28bfc1cc3e94a85f0caeee5e7b788f8e3897dc9fa432e6e6e6569f62d3f70f8",
+      "38213cdb34d2971a41d3d7bc8eaec2a2f9829a9ef7e1c2684600a6b477441b34"
+    ],
+    [
+      "cc266abc403c2128ea94f35d7d99678c744688c7eca8df55c067bb4a42e4181b",
+      "92af581d66561b19cc209d7c75fe2cc95de11cc9c8c8a5b6f4e6d1e006a3b40d",
+      "40e644e59ac9f1b8caf5deb269ae6bc2bacde293977ef3f66c975cd0c813b96d",
+      "f2a4f43178e7c8d639ff2efc0c0ad09680ccefbed9be65ee4efed963c2cb1004",
+      "6cbc18b421f2a846c254a44e1b9edc25fee8517cd9b1ca64e2c5c174d5ce231a",
+      "34c64e483e4e3b229a720b6118e827928d89753507215b25270976032ad7bb4a",
+      "e0e9cae98adfd63f3c6fd3592186afac58dbf96f354c9f362b94c4f476467fa6",
+      "e388a13e334e963cdab342dee9e58b977371e4cb88998c7df626ee7fb4e747e5"
+    ]
+  ],
+  "documents_per_domain": 8,
+  "probe_tokens": [
+    1024,
+    1024,
+    1024,
+    1024,
+    1024
+  ],
+  "gradient_objective": "probe: mean LM loss only; training: accumulated LM + auxiliary losses before clipping",
+  "ablation": "zero expert contribution in one layer; preserve routing rule and original selected gate weights; downstream routing may change",
+  "rms": "conditional on selection; measured before residual addition and dropout",
+  "num_loops": 3,
+  "layers_per_loop": 8,
+  "routing_axes": "effective depth (loop-major), expert",
+  "gradient_axes": "physical shared layer, expert; accumulated across loops",
+  "ablation_scope": "shared expert removed in every loop",
+  "seed": 42
+}

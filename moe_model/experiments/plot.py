@@ -20,7 +20,7 @@ def render(directory):
             im=ax.imshow(data,aspect='auto',vmin=low,vmax=high,cmap='coolwarm' if center else 'viridis')
             ax.set_title(label);ax.set_xlabel('Expert (zero based)')
             ax.set_xticks(np.arange(0,data.shape[1],3))
-            if len(data)!=len(domains):ax.set_ylabel('Layer')
+            if len(data)!=len(domains):ax.set_ylabel('Effective depth')
             ax.set_yticks(range(len(data)))
             ax.set_yticklabels(domains if len(data)==len(domains) else range(len(data)))
         for ax in list(axes.flat)[len(values):]:ax.set_visible(False)
@@ -48,8 +48,9 @@ def render(directory):
     axes[1].set(xlabel='Optimizer update',ylabel='Fixed-probe BPB',title='Identical held-out prefixes');axes[1].legend()
     fig.tight_layout();fig.savefig(root/'trajectories.png',dpi=160);plt.close(fig)
     summary={'steps':[r['step'] for r in probes],'domains':domains,'final_probe_bpb':{d['domain']:d['bpb'] for d in final['domains']},
-             'max_ablation_delta_bpb':float(np.max(final.get('ablation_delta_bpb',[0]))),
-             'min_ablation_delta_bpb':float(np.min(final.get('ablation_delta_bpb',[0]))),
+             'ablation_available':'ablation_delta_bpb' in final,
+             'max_ablation_delta_bpb':float(np.max(final['ablation_delta_bpb'])) if 'ablation_delta_bpb' in final else None,
+             'min_ablation_delta_bpb':float(np.min(final['ablation_delta_bpb'])) if 'ablation_delta_bpb' in final else None,
              'interpretation':'Fixed held-out probe measurements; read protocol.json for document coverage and sampling. Routing frequency alone does not establish functional specialization.'}
     (root/'summary.json').write_text(json.dumps(summary,indent=2))
     return summary

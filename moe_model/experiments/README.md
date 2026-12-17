@@ -49,3 +49,10 @@ training tokens per source, and eight fixed held-out document probes per domain.
 describe sampling, automatic six-hour checkpoint continuation, and artifact paths.
 The study records routing and activations by effective depth; expert gradient and
 ablation arrays use physical layers because their weights are shared across loops.
+
+## Next experiments
+
+The [prioritized experiment plan](../../docs/next-experiments.md) starts with local
+analysis and targeted evaluation-only expert removals on the saved 39.88M-token
+checkpoint, before further training or model scaling. It distinguishes implemented
+commands from evaluation/resume support that still needs to be added.

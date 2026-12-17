@@ -1,0 +1,21 @@
+{
+  "first_logged_train_loss": 9.823509216308594,
+  "last_logged_train_loss": 4.66554981470108,
+  "last_validation": {
+    "validation/bpb": 1.7749443668053888,
+    "validation/knowledge/bpb": 1.8591026120564094,
+    "validation/knowledge/loss": 5.301055312156677,
+    "validation/programming/bpb": 1.8050057342372432,
+    "validation/programming/loss": 4.717183828353882,
+    "validation/mathematics/bpb": 2.3206606405333052,
+    "validation/mathematics/loss": 4.88733434677124,
+    "validation/stories/bpb": 1.057334177095324,
+    "validation/stories/loss": 2.940096616744995,
+    "validation/education/bpb": 1.9641723154429573,
+    "validation/education/loss": 5.476670980453491
+  },
+  "mean_previous_loop_overlap": [
+    0.6755966186523438,
+    0.8123878479003906
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "complete": false,
+  "steps": 1217,
+  "tokens_seen": 39877120,
+  "parameters": {
+    "total": 84386432,
+    "active_per_token": 33956480,
+    "experts": 67239936
+  },
+  "best_bpb": 1.7749443668053888,
+  "output": "/__modal/volumes/vo-csuyKSDYoaGdeiSNy6cYb7/expertogenesis/routing-50m-20261216-044547/pilot"
+}
