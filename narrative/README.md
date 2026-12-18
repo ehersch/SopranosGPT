@@ -1,7 +1,6 @@
 # SopranosGPT: a project narrative
 
-![The Sopranos](image.png)
-
+![alt text](image-1.png)
 _The Sopranos, for those who haven't seen_
 
 I wanted to see how much data and training it would take for a small language model to pick up recognizable language patterns. The Sopranos gave me a narrow target: recurring vocabulary, conversational rhythms, and a world with a recognizable voice.
