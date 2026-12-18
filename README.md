@@ -7,7 +7,7 @@ training logs, checkpoints and evaluation reports cover all three stages.
 
 ![Learning curves for all three training stages](results/learning_curves.png)
 
-[Results and metric definitions](results/README.md) · [SFT workflow](docs/sft.md)
+[Results and metric definitions](results/README.md) · [SFT workflow](docs/sft.md) · [Project blog draft](blog/sopranosgpt.md)
 
 Rebuild this figure offline with
 `uv run --extra study python results/plot_learning_curves.py`.
