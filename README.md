@@ -213,13 +213,6 @@ A direct `model.load_state_dict` on an old state dictionary needs the same key
 migration. Optimizer state formats and tokenizer mappings were not changed by
 this migration. Fused attention kernels can produce small numerical differences.
 
-## Separate research project
-
-MoE and shared-block routing research now lives in
-[LoopedMoE](https://github.com/ehersch/LoopedMoE). This repository focuses on the
-dense TinyStories → Sopranos CPT → response-only SFT pipeline.
-[Migration record](docs/looped-moe-extraction.md).
-
 ## Limitations and artifacts
 
 The training curves and validation reports are preserved in [results/](results/README.md).
