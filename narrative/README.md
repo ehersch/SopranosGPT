@@ -1,4 +1,8 @@
-# How much language can a small model learn from The Sopranos?
+# SopranosGPT: a project narrative
+
+![The Sopranos](image.png)
+
+_The Sopranos, for those who haven't seen_
 
 I wanted to see how much data and training it would take for a small language model to pick up recognizable language patterns. The Sopranos gave me a narrow target: recurring vocabulary, conversational rhythms, and a world with a recognizable voice.
 
@@ -66,10 +70,10 @@ I also implemented **AdamW**, including the moving averages of gradients and squ
 I ran a short vocabulary/backbone pilot with approximately matched estimated training FLOPs. The cleanest starting comparison kept the transformer backbone fixed while changing vocabulary size:
 
 | Vocabulary | Total parameters | Final validation bits per byte ↓ | Training bytes per token |
-| --- | ---: | ---: | ---: |
-| 2,048 | 448,704 | 3.6628 | 1.956 |
-| 1,024 | 382,144 | **3.5776** | 1.808 |
-| 512 | 348,864 | 3.6071 | 1.593 |
+| ---------- | ---------------: | -------------------------------: | -----------------------: |
+| 2,048      |          448,704 |                           3.6628 |                    1.956 |
+| 1,024      |          382,144 |                       **3.5776** |                    1.808 |
+| 512        |          348,864 |                           3.6071 |                    1.593 |
 
 ![Validation BPB versus estimated training compute](../study/results/validation_bpb_zoom.png)
 
@@ -107,6 +111,8 @@ The run processed **835,820,302 tokens in 25,508 optimizer updates**, approximat
 ![Learning curves across TinyStories, CPT, and SFT](../results/learning_curves.png)
 
 Each column has its own dataset and objective. The heights aren't a scorecard for comparing stages: response-only SFT loss and whole-text CPT BPB measure different things. The plots use saved logged points without smoothing.
+
+CPT and SFT look noisy because each point comes from a small batch of just four sequences. Some batches are easier to predict than others, especially in SFT, where a reply might be a short ‘yeah’ or a longer sentence. TinyStories averages over much more text per update, so its curve is smoother. The validation curves are steadier because they average over the held-out data. A spike in training loss doesn't necessarily mean the model is getting worse.
 
 The TinyStories checkpoint could continue a story with grammatical sentences. Given a prefix about a rhinoceros named Roxy who loved to climb, it generated:
 
@@ -166,10 +172,10 @@ The best response validation loss was **1.4459 at epoch 1**. Epoch 2 rose to **1
 The diagnostic evaluation separated content tokens from the reply delimiter. On 128 fixed validation examples:
 
 | Metric with correct context | CPT initialization | After SFT |
-| --- | ---: | ---: |
-| Content loss ↓ | 2.6249 | 2.5965 |
-| Content token accuracy | 47.3% | 48.9% |
-| End-marker token accuracy | 7.0% | **98.8%** |
+| --------------------------- | -----------------: | --------: |
+| Content loss ↓              |             2.6249 |    2.5965 |
+| Content token accuracy      |              47.3% |     48.9% |
+| End-marker token accuracy   |               7.0% | **98.8%** |
 
 The delimiter accounted for **44.4% of training supervision**. Much of the visible success was learning the response format and where to stop. Content prediction improved modestly, and the free generations remained generic.
 
@@ -202,5 +208,15 @@ Vocabulary size was a real modeling decision, rather than just a preprocessing s
 The most useful failure was the SFT result. The loss was measuring exactly the targets I had supplied, including a highly predictable delimiter. Separating content from formatting changed my interpretation of the curve.
 
 This project doesn't yet answer the minimum data requirement for learning language patterns. The stages changed model size, data, and training budget, so they don't isolate a threshold. What they do provide is a concrete record of how this particular model's behavior changed—and why a falling loss deserves a closer look at the text.
+
+## Where I'd go next
+
+This made me appreciate how much varied data goes into learning language. The transcripts gave the model recurring phrases and a style, but relatively few examples of the wider world. TinyStories helped with readable English, yet the model still struggled with consistency and answering questions. More repetitions of the same episodes couldn't supply the variety they were missing.
+
+I'd like to test that more directly: keep the model and training budget fixed, then vary how much of the data is new and how diverse it is. This project changed several things at once, so it doesn't tell me exactly how much diversity is enough.
+
+If my goal were simply a useful Sopranos-style chatbot, though, I'd start with an existing open-weight instruction model and a system prompt with a few examples. If that wasn't enough, I'd try fine-tuning it on carefully prepared dialogue. That would let me work on the voice and behavior without also teaching the model basic English from scratch. I'd still need to compare the outputs to see whether fine-tuning actually helped.
+
+Building this model was useful because I wanted to understand the pieces. For the chatbot itself, I'd rather start with the language ability already there.
 
 The [repository](../README.md) includes the implementation, saved curves, experiment reports, and reproduction commands. The final adapted-model test evaluation and a uniform generation comparison across all three checkpoints remain release work; the earlier vocabulary pilot has its own separately reported test measurements.
