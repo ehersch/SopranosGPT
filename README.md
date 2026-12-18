@@ -220,12 +220,23 @@ MoE and shared-block routing research now lives in
 dense TinyStories → Sopranos CPT → response-only SFT pipeline.
 [Migration record](docs/looped-moe-extraction.md).
 
-## Publication status
+## Limitations and artifacts
 
 The training curves and validation reports are preserved in [results/](results/README.md).
 The project is an educational language-model experiment; validation losses alone
 do not establish dialogue quality. Weights and downloaded transcripts are not
 included in Git. To run generation, supply the matching checkpoint and tokenizer.
 
-See the [publication checklist](docs/publication.md) for the remaining evaluation,
-sample-generation and distribution decisions before a public release.
+The adapted model has not received a final untouched-test evaluation. Saved
+samples illustrate behavior; they are not a uniform generation comparison across
+all training stages. The earlier vocabulary pilot reports its own test results.
+The exact tokenizer and checkpoint must be supplied locally; a fresh-checkout
+artifact workflow has not been verified.
+
+## License
+
+Original project code is available under the [MIT License](LICENSE). This license
+does not grant rights to third-party transcript text, datasets, reference papers,
+or model weights/tokenizer artifacts; those are not offered under this code
+license. The project is an independent educational experiment and is not
+affiliated with The Sopranos or its rights holders.
