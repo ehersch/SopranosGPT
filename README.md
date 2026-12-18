@@ -92,7 +92,6 @@ dimension 64 and vocabulary 2048. Its configuration is
 ```text
 configs/       Model, training, tokenizer and cloud settings
 model/         Dense embeddings, attention, RMSNorm and transformer blocks
-moe_model/     Sparse MoE model and per-token expert routing
 optim/         Custom AdamW, scheduling and global norm clipping
 loss/          Original cross-entropy implementation
 training/      TinyStories pretraining, Sopranos CPT, response-only SFT and W&B tracking
@@ -201,27 +200,12 @@ Paths in JSON are relative to that JSON file. All root JSON configurations have
 moved into `configs/`, with their paths adjusted to preserve artifact locations.
 Older root-level commands are replaced by the module commands above.
 
-## Mixture of experts
-
-Use [configs/tinystories_moe.json](configs/tinystories_moe.json) for the separate
-4-expert, top-2 example. [MoE configuration and launch instructions](docs/moe.md)
-cover local training, Modal selection, and expert-width semantics.
-
-## 84M multi-domain MoE experiment
-
-[Expertogenesis migration plan](docs/expertogenesis-migration.md) maps custom
-components to standard PyTorch/Hugging Face replacements and specifies the
-8-layer, 16-expert/top-4 model and five-domain data plan. RMSNorm, softmax and SDPA now use standard PyTorch implementations. The separate
-84M architecture and multi-domain trainer are implemented in `moe_model/` and
-`cloud/moe_pretrain.py`; see the training guide below. Source annotations use `STANDARD REPLACEMENT`, `NEW EXPERIMENT`,
-and `KEEP DEFAULT`/`KEEP CUSTOM` markers.
-
 ## Standard PyTorch primitives and older checkpoints
 
-Dense and MoE attention use `torch.nn.functional.scaled_dot_product_attention`
+Dense attention uses `torch.nn.functional.scaled_dot_product_attention`
 with causal masking and zero attention dropout in evaluation mode. Normalization
 uses `torch.nn.RMSNorm(d, eps=1e-6)`. The existing Q/K/V/output projections,
-expert routing, model dimensions, positions and tied embeddings are retained.
+model dimensions, positions and tied embeddings are retained.
 
 Use `config.load_weights` (as inference/CPT already do) for older checkpoints:
 it maps custom RMSNorm `gamma` parameters to native RMSNorm `weight` parameters.
@@ -229,27 +213,19 @@ A direct `model.load_state_dict` on an old state dictionary needs the same key
 migration. Optimizer state formats and tokenizer mappings were not changed by
 this migration. Fused attention kernels can produce small numerical differences.
 
-### Five-domain MoE pilot
+## Separate research project
 
-The separate [MoE training guide](docs/expertogenesis-training.md) covers the
-84.4M-parameter, top-4-of-16 model, five-domain data preparation, detached Modal
-launcher, W&B metrics, and persistent checkpoints. Its configuration is
-[`configs/expertogenesis.json`](configs/expertogenesis.json); launch with
-`./scripts/run_moe_pilot.sh`.
+MoE and shared-block routing research now lives in
+[LoopedMoE](https://github.com/ehersch/LoopedMoE). This repository focuses on the
+dense TinyStories → Sopranos CPT → response-only SFT pipeline.
+[Migration record](docs/looped-moe-extraction.md).
 
-### Looped five-domain MoE
+## Publication status
 
-[Looped configuration](configs/expertogenesis_looped.json): 8 shared layers × 3
-passes = 24 effective layers, 16 experts/top-4 and 84.4M unique parameters.
-[Training and routing diagnostics](docs/expertogenesis-training.md#looped-five-domain-experiment)
-cover the separate experiment. Launch its smoke-then-pilot workflow with
-`./scripts/run_moe_pilot.sh --looped`.
+The training curves and validation reports are preserved in [results/](results/README.md).
+The project is an educational language-model experiment; validation losses alone
+do not establish dialogue quality. Weights and downloaded transcripts are not
+included in Git. To run generation, supply the matching checkpoint and tokenizer.
 
-
-### Standalone routing research
-
-New attention/expert recurrence experiments live in the private
-[LoopedMoE repository](https://github.com/ehersch/LoopedMoE), alongside this project
-at `../LoopedMoE`. [Extraction details](docs/looped-moe-extraction.md) describe
-what moved into the standalone project. Historical MoE workflows remain here
-for compatibility and reproducibility.
+See the [publication checklist](docs/publication.md) for the remaining evaluation,
+sample-generation and distribution decisions before a public release.

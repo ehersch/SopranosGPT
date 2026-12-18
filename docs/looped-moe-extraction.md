@@ -1,16 +1,13 @@
-# LoopedMoE project extraction
+# LoopedMoE extraction
 
-The five-domain routing research has been extracted into the standalone sibling
-project [ehersch/LoopedMoE](https://github.com/ehersch/LoopedMoE) (private),
-located at `../LoopedMoE`, with package `looped_moe`. Future attention/expert recurrence
-experiments belong there. It has its own project metadata, tests, configs, cloud
-launcher and preserved bounded-run results.
+MoE and five-domain routing experiments live in the standalone
+[LoopedMoE repository](https://github.com/ehersch/LoopedMoE).
 
-The existing `moe_model/` implementation, historical configs and results remain
-here for compatibility with SopranosGPT's MoE selection and previous runs. No
-existing checkpoints or downloaded corpora were moved or deleted. This repository
-continues to support its current dense, CPT, SFT and legacy MoE workflows.
+On December 18, 2026, SopranosGPT removed its legacy `moe_model/`, MoE configs,
+launcher, tests and routing-specific reports. The dense training, CPT, SFT and
+generation workflows remain here. MoE configs now fail with a migration message.
 
-The standalone project initially shares the existing Modal Volume and secret
-names so historical checkpoint evaluation remains possible. Its app and W&B
-project names are distinct. No new training is started by the extraction.
+The removed working-tree files, including the uncommitted smoke-results edit,
+were preserved in `sopranos-moe-archive-20261218.tar.gz` in LoopedMoE's local
+`archives/` directory. Earlier committed versions also remain in this repository's
+Git history. Local checkpoints and downloaded corpora were not deleted.

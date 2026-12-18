@@ -110,5 +110,6 @@ uv run python -m unittest discover -s tests
 ## Selecting another model configuration
 
 `configs/modal_pretrain.json` has a `training_config` selector, defaulting to
-`configs/tinystories.json`. Set it to `configs/tinystories_moe.json` for the
-separate MoE example. See [MoE configuration](moe.md).
+`configs/tinystories.json`. Select another dense configuration to change the
+model or training settings. MoE experiments live in
+[LoopedMoE](https://github.com/ehersch/LoopedMoE).
