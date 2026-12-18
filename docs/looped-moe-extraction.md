@@ -8,6 +8,7 @@ launcher, tests and routing-specific reports. The dense training, CPT, SFT and
 generation workflows remain here. MoE configs now fail with a migration message.
 
 The removed working-tree files, including the uncommitted smoke-results edit,
-were preserved in `sopranos-moe-archive-20261218.tar.gz` in LoopedMoE's local
+are committed in [LoopedMoE under `legacy/sopranosgpt/`](https://github.com/ehersch/LoopedMoE/tree/main/legacy/sopranosgpt),
+with a checksum manifest. A local archive is also retained in LoopedMoE's
 `archives/` directory. Earlier committed versions also remain in this repository's
 Git history. Local checkpoints and downloaded corpora were not deleted.
