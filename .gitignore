@@ -45,3 +45,6 @@ wandb/
 # Keep dataset/tokenizer artifacts local, including nested CPT caches.
 *.pkl
 /data/sopranos_cpt/
+
+# Reference papers are linked rather than redistributed.
+/references/scaling-laws/*.pdf
