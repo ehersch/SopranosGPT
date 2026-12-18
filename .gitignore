@@ -41,3 +41,7 @@ wandb/
 
 # Generated supervised dialogue records
 /data/sopranos_sft/
+
+# Keep dataset/tokenizer artifacts local, including nested CPT caches.
+*.pkl
+/data/sopranos_cpt/
